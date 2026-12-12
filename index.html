@@ -5,30 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
     <title>Хроники Этеры — энциклопедия мира</title>
     
-    <!-- Локальные шрифты (убедитесь, что файлы лежат в /ethera/fonts/) -->
+    <!-- Локальные шрифты (убедитесь, что файлы лежат в ./fonts/) -->
     <style>
         @font-face {
             font-family: 'Algeria One';
-            src: url('/ethera/fonts/Algeria_One.ttf') format('truetype');
+            src: url('./fonts/Algeria_One.ttf') format('truetype');
             font-weight: normal;
             font-style: normal;
             font-display: swap;
         }
         @font-face {
             font-family: 'Algeria Two';
-            src: url('/ethera/fonts/Algeria_Two.ttf') format('truetype');
+            src: url('./fonts/Algeria_Two.ttf') format('truetype');
             font-weight: normal;
             font-style: normal;
             font-display: swap;
         }
         @font-face {
             font-family: 'Inkulinati';
-            src: url('/ethera/fonts/Inkulinati.ttf') format('truetype');
+            src: url('./fonts/Inkulinati.ttf') format('truetype');
             font-weight: normal;
             font-style: normal;
             font-display: swap;
         }
-    </style>
+    .list-card{display:block;text-decoration:none;color:inherit} .entry-content img{max-width:100%} details summary{cursor:pointer;padding:1rem 0}</style>
     
     <!-- Резервные шрифты -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -358,35 +358,36 @@
         <div class="nav-category">
             <h3>ОСНОВЫ</h3>
             <ul class="nav-list">
-                <li><a href="#" data-category="main" data-slug="home"><i class="fas fa-globe"></i> О мире</a></li>
-                <li><a href="#" data-category="classes" data-slug="index"><i class="fas fa-fist-raised"></i> Классы</a></li>
-                <li><a href="#" data-category="peoples" data-slug="index"><i class="fas fa-users"></i> Народы</a></li>
-                <li><a href="#" data-category="factions" data-slug="index"><i class="fas fa-flag"></i> Фракции</a></li>
-                <li><a href="#" data-category="geography" data-slug="index"><i class="fas fa-map"></i> География</a></li>
-                <li><a href="#" data-category="equipment" data-slug="index"><i class="fa-solid fa-shirt"></i></i> Снаряжение</a></li>
-                <li><a href="#" data-category="artifacts" data-slug="index"><i class="fas fa-gem"></i> Артефакты</a></li>
-                <li><a href="#" data-category="bestiary" data-slug="index"><i class="fas fa-dragon"></i> Бестиарий</a></li>
-                <li><a href="#" data-category="backgrounds" data-slug="index"><i class="fas fa-scroll"></i> Предыстории</a></li>
+                <li><a href="#main/home" data-category="main" data-slug="home"><i class="fas fa-globe"></i> О мире</a></li>
+                <li><a href="#classes/index" data-category="classes" data-slug="index"><i class="fas fa-fist-raised"></i> Классы</a></li>
+                <li><a href="#peoples/index" data-category="peoples" data-slug="index"><i class="fas fa-users"></i> Народы</a></li>
+                <li><a href="#factions/index" data-category="factions" data-slug="index"><i class="fas fa-flag"></i> Государства и организации</a></li>
+                <li><a href="#geography/index" data-category="geography" data-slug="index"><i class="fas fa-map"></i> География</a></li>
+                <li><a href="#equipment/index" data-category="equipment" data-slug="index"><i class="fa-solid fa-shirt"></i></i> Снаряжение</a></li>
+                <li><a href="#artifacts/index" data-category="artifacts" data-slug="index"><i class="fas fa-gem"></i> Артефакты</a></li>
+                <li><a href="#nature/index" data-category="nature" data-slug="index">Природа</a></li>
+                <li><a href="#bestiary/index" data-category="bestiary" data-slug="index"><i class="fas fa-dragon"></i> Бестиарий</a></li>
+                <li><a href="#backgrounds/index" data-category="backgrounds" data-slug="index"><i class="fas fa-scroll"></i> Предыстории</a></li>
             </ul>
         </div>
         <div class="nav-category">
             <h3>ЛОР И ИСТОРИЯ</h3>
             <ul class="nav-list">
-                <li><a href="#" data-category="lore" data-slug="index"><i class="fas fa-book"></i> Хроники</a></li>
-                <li><a href="#" data-category="religions" data-slug="index"><i class="fas fa-pray"></i> Религии</a></li>
+                <li><a href="#lore/index" data-category="lore" data-slug="index"><i class="fas fa-book"></i> Хроники</a></li>
+                <li><a href="#religions/index" data-category="religions" data-slug="index"><i class="fas fa-pray"></i> Религии</a></li>
             </ul>
         </div>
         <div class="nav-category">
             <h3>ПРАВИЛА</h3>
             <ul class="nav-list">
-                <li><a href="#" data-category="rules" data-slug="index"><i class="fas fa-dice-d20"></i> Механики</a></li>
-                <li><a href="#" data-category="ether_rules" data-slug="index"><i class="fas fa-bolt"></i> Эфир</a></li>
+                <li><a href="#rules/index" data-category="rules" data-slug="index"><i class="fas fa-dice-d20"></i> Правила НРИ</a></li>
+                <li><a href="#ether_rules/index" data-category="ether_rules" data-slug="index"><i class="fas fa-bolt"></i> Эфир</a></li>
             </ul>
         </div>
         <div class="nav-category">
             <h3>ИНСТРУМЕНТЫ</h3>
             <ul class="nav-list">
-                <li><a href="#" data-category="gm_tools" data-slug="index"><i class="fas fa-tools"></i> Мастеру</a></li>
+                <li><a href="#gm_tools/index" data-category="gm_tools" data-slug="index"><i class="fas fa-tools"></i> Мастеру</a></li>
             </ul>
         </div>
     </aside>
@@ -394,7 +395,7 @@
     <main class="main-content">
         <div class="top-header">
             <div class="logo">
-                <h1><a href="#" id="homeLink"><img src="/ethera/images/etherea-logo.png" alt="Хроники Этеры"></a></h1>
+                <h1><a href="#" id="homeLink"><img src="./images/etherea-logo.png" alt="Хроники Этеры"></a></h1>
             </div>
             <div class="left-controls">
                 <button id="backButton" class="back-button" title="Назад (предыдущая страница)">
@@ -410,275 +411,15 @@
         <div id="dynamicContent">
             <div class="entry-header"><h1>Добро пожаловать в Этеру</h1></div>
             <div class="entry-content">
-                <p>Этера — планета пара и эфира, где цивилизация строится на наследии Аэтерных Архитекторов. Здесь нет магии, но есть древние технологии, уникальные руды и смертельные тайны.</p>
-                <div class="stat-block">«Эфир не прощает слабости. Он ждёт тех, кто осмелится им управлять.» — Архивариус-Отступник</div>
+                <p>Два материка, две луны и следы Великого Падения.</p>
             </div>
         </div>
         <footer>
-            <p>Хроники Этеры — энциклопедия настольной ролевой игры. CC BY-SA 4.0</p>
+            <p>Хроники Этеры — энциклопедия мира и приложение для НРИ. CC BY-SA 4.0</p>
         </footer>
     </main>
 </div>
 
-<script>
-    // ---------- КОНФИГУРАЦИЯ ----------
-    const dataRoot = '/ethera/data/';
-    const baseUrl = '/ethera';
-    let contentCache = {};
-    let searchIndex = null;
-    let searchIndexBuilt = false;
-
-    function getCategoryTitleRu(cat) {
-        const titles = {
-            'classes': 'Классы', 'peoples': 'Народы', 'factions': 'Фракции',
-            'geography': 'География', 'equipment': 'Снаряжение', 'artifacts': 'Артефакты',
-            'backgrounds': 'Предыстории', 'bestiary': 'Бестиарий',
-            'lore': 'Лор и история', 'religions': 'Религии',
-            'rules': 'Правила', 'ether_rules': 'Эфир', 'gm_tools': 'Инструменты мастера',
-            'main': 'Главная'
-        };
-        return titles[cat] || cat;
-    }
-
-    function escapeHtml(str) {
-        if (!str) return '';
-        return str.replace(/[&<>]/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[m]));
-    }
-
-    async function buildSearchIndex() {
-        if (searchIndexBuilt) return;
-        const container = document.getElementById('dynamicContent');
-        const originalContent = container.innerHTML;
-        container.innerHTML = '<div class="loading">Построение индекса поиска...</div>';
-        
-        const categories = [
-            'classes', 'peoples', 'factions', 'geography', 'artifacts',
-            'bestiary', 'backgrounds', 'lore', 'religions', 'rules', 'ether_rules', 'gm_tools'
-        ];
-        const index = [];
-        
-        for (const cat of categories) {
-            try {
-                const catalogUrl = `${dataRoot}${cat}/catalog.json`;
-                const resp = await fetch(catalogUrl);
-                if (resp.ok) {
-                    const files = await resp.json();
-                    for (let file of files) {
-                        let slug = file.endsWith('.md') ? file.slice(0, -3) : file;
-                        const articleUrl = `${dataRoot}${cat}/${slug}.md`;
-                        const articleResp = await fetch(articleUrl);
-                        if (articleResp.ok) {
-                            const markdown = await articleResp.text();
-                            const title = markdown.match(/^#\s+(.*)/m)?.[1] || slug;
-                            const plainText = markdown.replace(/#/g, '').replace(/[\[\]\(\)\*\_]/g, '').substring(0, 300);
-                            index.push({
-                                title: title,
-                                url: `#${cat}/${slug}`,
-                                snippet: plainText
-                            });
-                        }
-                    }
-                }
-            } catch(e) { console.warn(`Ошибка индексации для ${cat}`, e); }
-        }
-        searchIndex = index;
-        searchIndexBuilt = true;
-        container.innerHTML = originalContent;
-    }
-
-    async function loadCategoryIndex(category) {
-        const container = document.getElementById('dynamicContent');
-        container.innerHTML = '<div class="loading">Загрузка каталога...</div>';
-        try {
-            const catalogUrl = `${dataRoot}${category}/catalog.json`;
-            const resp = await fetch(catalogUrl);
-            if (resp.ok) {
-                const files = await resp.json();
-                if (files.length) {
-                    let html = `<div class="entry-header"><h1>${getCategoryTitleRu(category)}</h1></div>
-                                <div class="list-grid">`;
-                    for (let file of files) {
-                        let slug = file.endsWith('.md') ? file.slice(0, -3) : file;
-                        let title = slug.replace(/_/g, ' ');
-                        html += `<div class="list-card" data-category="${category}" data-slug="${slug}">
-                                    <h3>${escapeHtml(title)}</h3>
-                                </div>`;
-                    }
-                    html += `</div>`;
-                    container.innerHTML = html;
-                    document.querySelectorAll('.list-card[data-category][data-slug]').forEach(card => {
-                        card.addEventListener('click', () => {
-                            const cat = card.getAttribute('data-category');
-                            const slug = card.getAttribute('data-slug');
-                            loadContent(cat, slug);
-                        });
-                    });
-                    history.pushState({ category, slug: 'index' }, '', `#${category}/index`);
-                    return;
-                }
-            }
-            const readmeUrl = `${dataRoot}${category}/README.md`;
-            const readmeResp = await fetch(readmeUrl);
-            if (readmeResp.ok) {
-                const html = marked.parse(await readmeResp.text());
-                container.innerHTML = `<div class="entry-header"><h1>${getCategoryTitleRu(category)}</h1></div><div class="entry-content">${html}</div>`;
-                history.pushState({ category, slug: 'index' }, '', `#${category}/index`);
-                return;
-            }
-            container.innerHTML = `<div class="entry-header"><h1>${getCategoryTitleRu(category)}</h1></div>
-                                    <div class="entry-content"><p>Нет статей. Добавьте <code>catalog.json</code> или <code>README.md</code> в папку <code>data/${category}/</code>.</p></div>`;
-            history.pushState({ category, slug: 'index' }, '', `#${category}/index`);
-        } catch (err) {
-            container.innerHTML = `<div class="entry-header"><h1>Ошибка</h1></div><div class="entry-content"><p>Не удалось загрузить каталог.</p></div>`;
-        }
-    }
-
-    async function loadContent(category, slug) {
-        const container = document.getElementById('dynamicContent');
-        const cacheKey = `${category}/${slug}`;
-        if (contentCache[cacheKey]) {
-            container.innerHTML = contentCache[cacheKey];
-            return;
-        }
-        container.innerHTML = '<div class="loading">Загрузка...</div>';
-        try {
-            if (slug === 'index') {
-                await loadCategoryIndex(category);
-                return;
-            }
-            const url = `${dataRoot}${category}/${slug}.md`;
-            const response = await fetch(url);
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            const markdown = await response.text();
-            const html = marked.parse(markdown);
-            const title = markdown.match(/^#\s+(.*)/m)?.[1] || 'Без названия';
-            const finalHtml = `<div class="entry-header"><h1>${escapeHtml(title)}</h1></div><div class="entry-content">${html}</div>`;
-            container.innerHTML = finalHtml;
-            contentCache[cacheKey] = finalHtml;
-            history.pushState({ category, slug }, '', `#${category}/${slug}`);
-        } catch (err) {
-            container.innerHTML = `<div class="entry-header"><h1>Ошибка</h1></div>
-                                    <div class="entry-content"><p>Статья не найдена: ${category}/${slug}.md</p></div>`;
-        }
-    }
-
-    async function loadMainPage() {
-        const container = document.getElementById('dynamicContent');
-        container.innerHTML = '<div class="loading">Загрузка...</div>';
-        try {
-            const resp = await fetch(`${baseUrl}/README.md`);
-            if (resp.ok) {
-                const html = marked.parse(await resp.text());
-                container.innerHTML = `<div class="entry-header"><h1>Хроники Этеры</h1></div><div class="entry-content">${html}</div>`;
-            } else {
-                container.innerHTML = `<div class="entry-header"><h1>Добро пожаловать</h1></div><div class="entry-content">...</div>`;
-            }
-            history.pushState({}, '', '#');
-        } catch (err) {
-            container.innerHTML = `<div class="entry-header"><h1>Приветствие</h1></div><div class="entry-content"><p>Добро пожаловать в Этеру.</p></div>`;
-        }
-    }
-
-    async function performSearch(query) {
-        if (!searchIndexBuilt) await buildSearchIndex();
-        const container = document.getElementById('dynamicContent');
-        if (!searchIndex || searchIndex.length === 0) {
-            container.innerHTML = `<div class="entry-header"><h1>Поиск</h1></div><div class="entry-content"><p>Не удалось построить индекс. Попробуйте позже.</p></div>`;
-            return;
-        }
-        const lowerQuery = query.toLowerCase();
-        const results = searchIndex.filter(item => 
-            item.title.toLowerCase().includes(lowerQuery) || 
-            item.snippet.toLowerCase().includes(lowerQuery)
-        );
-        if (results.length === 0) {
-            container.innerHTML = `<div class="entry-header"><h1>Поиск: "${escapeHtml(query)}"</h1></div>
-                                   <div class="entry-content"><p>Ничего не найдено.</p></div>`;
-            return;
-        }
-        let html = `<div class="entry-header"><h1>Результаты поиска: "${escapeHtml(query)}"</h1></div>
-                    <div class="list-grid">`;
-        for (const res of results) {
-            html += `<div class="list-card" data-url="${res.url}">
-                        <h3>${escapeHtml(res.title)}</h3>
-                        <p>${escapeHtml(res.snippet)}...</p>
-                    </div>`;
-        }
-        html += `</div>`;
-        container.innerHTML = html;
-        document.querySelectorAll('.list-card[data-url]').forEach(card => {
-            card.addEventListener('click', () => {
-                const url = card.getAttribute('data-url');
-                if (url) {
-                    window.location.hash = url.replace('#', '');
-                    handleRoute();
-                }
-            });
-        });
-    }
-
-    function handleRoute() {
-        const hash = window.location.hash.slice(1);
-        if (!hash || hash === '') {
-            loadMainPage();
-            return;
-        }
-        const parts = hash.split('/');
-        if (parts.length >= 2) {
-            loadContent(parts[0], parts.slice(1).join('/'));
-        } else {
-            loadMainPage();
-        }
-    }
-
-    function initNavigation() {
-        document.querySelectorAll('.nav-list a').forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                const category = link.getAttribute('data-category');
-                const slug = link.getAttribute('data-slug');
-                if (category && slug) {
-                    loadContent(category, slug);
-                } else {
-                    loadMainPage();
-                }
-                if (window.innerWidth <= 800) document.getElementById('sidebar').classList.remove('open');
-            });
-        });
-        document.getElementById('homeLink')?.addEventListener('click', (e) => {
-            e.preventDefault();
-            loadMainPage();
-        });
-        document.getElementById('backButton')?.addEventListener('click', () => {
-            history.back();
-        });
-        const searchInput = document.getElementById('searchInput');
-        searchInput?.addEventListener('keypress', async (e) => {
-            if (e.key === 'Enter') {
-                const query = searchInput.value.trim();
-                if (!query) return;
-                await performSearch(query);
-            }
-        });
-    }
-
-    function initMobileMenu() {
-        const toggle = document.getElementById('menuToggle');
-        const sidebar = document.getElementById('sidebar');
-        const closeBtn = document.getElementById('closeSidebarBtn');
-        toggle?.addEventListener('click', () => sidebar.classList.add('open'));
-        closeBtn?.addEventListener('click', () => sidebar.classList.remove('open'));
-        document.addEventListener('click', (e) => {
-            if (window.innerWidth <= 800 && sidebar && !sidebar.contains(e.target) && !toggle.contains(e.target))
-                sidebar.classList.remove('open');
-        });
-    }
-
-    initNavigation();
-    initMobileMenu();
-    handleRoute();
-    window.addEventListener('popstate', handleRoute);
-</script>
+<script src="./script.js"></script>
 </body>
-</html>
 </html>
