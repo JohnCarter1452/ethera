@@ -3,20 +3,20 @@ const world=['lore','geography','factions','kingdoms','cities','peoples','charac
 const game=['ancestry','classes','backgrounds','equipment','rules','gm_tools'];
 const lands=['Альянс Эверон','Сордийский Доминион','Симбиоз Сильва','Пики Эйры','Дюны Игниса','Оазис Мара','Морской Синдикат'].map(x=>'factions/'+x);
 const slides=[
- ['panorama','Хроники Этеры','Два материка, семь государств и следы катастрофы, с которой началось новое летосчисление.','main/home','Открыть энциклопедию','Элизиум-Прайм','factions/elysium-prime'],
- ['north','Над Пиками Эйры','У подножия гор синеют леса. Над ними эйриты делят небо с белокрылыми карваксами.','bestiary/Карваксы','Читать о карваксах','Пики Эйры',lands[3]],
- ['south','Берега Авендора','Из портов южного королевства выходят суда, которые узнают по крою синих парусов.','kingdoms/Авендор','Исследовать Авендор','Южные порты','kingdoms/Авендор'],
- ['forest','Под пологом Сильвы','В нижнем ярусе леса тихо даже тогда, когда в кронах бушует ветер.','factions/Симбиоз Сильва','Читать о Сильве','Висячие угодья','geography/География Симбиоза Сильвы'],
- ['east','Город над бездной','Между правительственными башнями Дарк-Мура проходит мост. Под ним на обоих склонах живёт город.','factions/Дарк Мур','Открыть Дарк-Мур','Сордийский Доминион',lands[1]]
+ ['p13','Хроники Этеры','Два материка, семь государств и следы катастрофы, с которой началось новое летосчисление.','main/home','Открыть энциклопедию','Элизиум-Прайм','factions/elysium-prime'],
+ ['p17','Горы Реверона','В северном королевстве Эверона города высечены в склонах, а улицы проходят над заснеженными ущельями.','kingdoms/Реверон','Исследовать север','Реверон','kingdoms/Реверон'],
+ ['p15','Берега Авендора','Из портов южного королевства выходят суда, которые узнают по крою синих парусов.','kingdoms/Авендор','Исследовать Авендор','Южные порты','kingdoms/Авендор'],
+ ['p1','Под пологом Сильвы','В нижнем ярусе леса тихо даже тогда, когда в кронах бушует ветер.','factions/Симбиоз Сильва','Читать о Сильве','Висячие угодья','geography/География Симбиоза Сильвы'],
+ ['p50','Город над бездной','Между правительственными башнями Дарк-Мура проходит мост. Под ним на обоих склонах живёт город.','factions/Дарк Мур','Открыть Дарк-Мур','Сордийский Доминион',lands[1]]
 ];
 let names,refs,labels,gallery,art,terms,aliases,keys,photos,slide=0,light=0,version=0;
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const norm=s=>s.toLowerCase().replaceAll('ё','е').replace(/[_‐‑–—-]/g,' ').replace(/\s+/g,' ').trim();
 const url=k=>'#'+encodeURI(k), cat=k=>k.split('/')[0], of=c=>keys.filter(k=>cat(k)===c);
 const link=(k,label)=>'<a href="'+url(k)+'">'+esc(label||names[k])+'</a>';
-const img=k=>'./images/'+encodeURIComponent(k)+'.png';
+const img=k=>/^p[0-9]+$/.test(k)?'./images/atlas/'+k+'.jpg':'./images/'+encodeURIComponent(k)+'.png';
 const pic=(k,cls='')=>'<button class="'+cls+'" data-pic="'+esc(k)+'"><img loading="lazy" src="'+img(k)+'" alt="'+esc(gallery[k])+'"></button>';
-const plate=k=>'<button data-pic="'+esc(k)+'" class="'+(photos.indexOf(k)<5?'pan':'')+'"><figure><img loading="lazy" src="'+img(k)+'" alt="'+esc(gallery[k])+'"></figure><b>'+esc(gallery[k])+'</b></button>';
+const plate=k=>'<button data-pic="'+esc(k)+'" class="'+photoClass(k)+'"><figure><img loading="lazy" src="'+img(k)+'" alt="'+esc(gallery[k])+'"></figure><b>'+esc(gallery[k])+'</b></button>';
 const plates=a=>'<div class="gallery">'+a.map(plate).join('')+'</div>';
 const section=(title,body,more='',dark=false)=>'<section class="'+(dark?'band':'')+'"><div class="wrap block"><div class="line"><h2>'+title+'</h2>'+more+'</div>'+body+'</div></section>';
 const lead=(label,title,desc='')=>'<div class="intro"><div class="eyebrow">'+label+'</div><h1>'+esc(title)+'</h1><p class="lede">'+esc(desc)+'</p></div>';
@@ -26,9 +26,11 @@ const grid=(...a)=>'<div class="grid">'+a.join('')+'</div>';
 function hero(){let [file,h,d,k,b,l,t]=slides[slide];return '<img fetchpriority="high" src="'+img(file)+'" alt="'+gallery[file]+'"><div class="wrap"><div class="eyebrow">Иллюстрированная энциклопедия</div><h1>'+h+'</h1><p>'+d+'</p><a class="cta" href="'+url(k)+'">'+b+' <span>→</span></a><div class="controls"><button aria-label="Предыдущая панорама" data-step="-1">←</button><span>0'+(slide+1)+' / 05</span><button aria-label="Следующая панорама" data-step="1">→</button>'+link(t,l+' ↗')+'</div></div>'}
 function home(){
  return '<section class="hero" id="hero">'+hero()+'</section>'+
- section('Земли Этеры',grid(tile('kingdoms/Авендор','south','Террасы портовых городов, острова и торговые пути юга.'),tile(lands[2],'forest','Висячие поселения и обычаи лесных общин.'),tile('factions/Дарк Мур','east','Две башни и шесть районов столицы Доминиона.')),link('atlas','Весь атлас →'))+
- section('Мир и его история',groups(world),link('world','Все статьи →'),true)+
- section('С чего начать',grid(tile('lore/Летосчисление','panorama','От исчезновения Предтеч до основания единой Империи.'),tile('bestiary/Карваксы','north','Как устроены крылья карваксов и что связывает их с эйритами.'),tile('characters/Кира','forest','Между Веридией и Сильвой. Первое поручение Кайла и Рэми.')))+
+ section('Земли Этеры',grid(tile('kingdoms/Авендор','p15','Террасы портовых городов, острова и торговые пути юга.'),tile(lands[2],'p1','Висячие поселения и обычаи лесных общин.'),tile('factions/Дарк Мур','p50','Две башни и шесть районов столицы Доминиона.')),link('atlas','Весь атлас →'))+
+ section('На карте мира','<a class="atlasBanner" href="#atlas"><img loading="lazy" src="'+img('p43')+'" alt="Этера · оба полушария"><div><small>Интерактивный атлас</small><h2>От Пиков Эйры до Дюн Игниса</h2><span>Открыть карты →</span></div></a>','',true)+
+ section('Мир и его история',groups(world),link('world','Все статьи →'),false)+
+ section('Столица крупным планом',grid(tile('cities/Сенат','p40','Шестьдесят лож, центральный зал и галереи.'),tile('cities/Лабиринт Чешуи','p25','Торговые ряды под верхними дорогами.'),tile('factions/Архитектура Элизиума','p14','Камень, свет и переплетение крыш.')),link('gallery','Все иллюстрации →'),true)+
+ section('С чего начать',grid(tile('lore/Летосчисление','p13','От исчезновения Предтеч до основания единой Империи.'),tile('bestiary/Карваксы','north','Как устроены крылья карваксов и что связывает их с эйритами.'),tile('characters/Кира','p1','Между Веридией и Сильвой. Первое поручение Кайла и Рэми.')))+
  section('Настольная ролевая игра',groups(game.slice(0,4)),link('rpg','К правилам НРИ →'),true)
 }
 function snippet(k,q=''){
@@ -39,14 +41,46 @@ function list(a,q=''){return '<div class="list">'+a.map(k=>'<a href="'+url(k)+'"
 function chips(k,arr){return '<div class="row">'+arr.map(([p,label])=>'<a class="'+(p===k?'selected':'')+'" href="'+url(p)+'">'+esc(label)+'</a>').join('')+'</div>'}
 function catalogue(k){
  if(k==='world')return lead('Путеводитель','Энциклопедия мира','Выбери раздел или найди имя, город и событие в общем указателе.')+groups(world)+'<div class="block"><h2>Указатель статей</h2>'+list(keys.filter(x=>world.includes(cat(x))||x==='main/home').sort((a,b)=>names[a].localeCompare(names[b],'ru')))+'</div>';
- if(k==='atlas')return lead('Обитаемое полушарие','Атлас Этеры','Западный и восточный материки, центральное море и островные пути.')+chips(k,[['geography/Этера','Обзор мира'],['kingdoms/index','Три королевства'],['geography/index','География'],['cities/index','Кварталы и гильдии']])+grid(tile('factions/elysium-prime','panorama','Западный материк · Веридия'),tile('factions/Дарк Мур','east','Восточный материк · Доминион'),tile('factions/Пики Эйры','north','Северные ледники'))+'<div class="intro"><h2>Семь государств</h2></div>'+list(lands)+'<div class="intro"><h2>За пределами государств</h2></div>'+list(['factions/Академия','lore/Экспедиции']);
+ if(cat(k)==='atlas')return mapView(k);
  if(k==='rpg')return lead('Игровое собрание','Правила НРИ','Исходные тексты первой редакции. Игровые способности и таблицы сохранены со своей терминологией.')+groups(game.slice(0,4))+'<div class="intro"><h2>Классы</h2></div>'+list(of('classes'))+'<div class="intro"><h2>Игровые материалы в статьях</h2></div>'+list(['archive/factions/Академия','archive/factions/Дюны Игниса','archive/factions/Культ Багрового Рассвета','archive/factions/Дарк Мур','archive/factions/Морской Синдикат','archive/factions/Оазис Мара','archive/factions/Пики Эйры','archive/religions/Культ Вечного Пламени','archive/religions/Культ Падающей Звезды','archive/religions/Путь Эфирного Света'])+'<div class="intro"><h2>Дополнения</h2></div>'+list(['rules/Персонаж','gm_tools/Истории']);
- if(k.startsWith('gallery')){let type=k.split('/')[1];return lead('Художественный архив','Галерея','Пять новых панорам и рисунки первой редакции. Выбери иллюстрацию, чтобы рассмотреть её целиком.')+chips(k,[['gallery','Все работы'],['gallery/new','Панорамы'],['gallery/people','Земли и жители'],['gallery/game','НРИ']])+plates(type==='new'?photos.slice(0,5):type==='people'?photos.slice(5,photos.indexOf('Дракон')):type==='game'?photos.slice(photos.indexOf('Дракон')):photos)}
+ if(cat(k)==='gallery')return artwork(k);
  const c=cat(k),g=game.includes(c);if(!Object.hasOwn(labels,c))return '';
  const back=g?'rpg':c==='archive'?'':'world';
  return lead(link(back,g?'НРИ':c==='archive'?'Главная':'Энциклопедия'),labels[c],c==='archive'?'Полные ранние статьи. Названия, устройство мира и возможности техники местами отличаются от книжной редакции. Народы, классы и предыстории доступны в разделе НРИ.':g&&!['gm_tools','rules'].includes(c)?'Первая редакция НРИ':'')+chips(k,(g?game:world).map(c=>[c+'/index',labels[c]]))+list(of(c))
 }
-function showImage(id){light=(id+photos.length)%photos.length;let k=photos[light];viewer.querySelector('img').src=img(k);viewer.querySelector('img').alt=gallery[k];viewer.querySelector('span').textContent=gallery[k]+' · '+(light+1)+' / '+photos.length;if(!viewer.open)viewer.showModal()}
+let sets,album=[];
+const landscape=k=>['p13','p14','p15','p17','p1','p25','p6','p40','p50','p43','north'].includes(k);
+const photoClass=k=>k==='p25'?'market':landscape(k)?'pan':sets['Карты'].includes(k)?'sheet':sets['Символы'].includes(k)?'flag':'portrait';
+const regionPoints=[[26,34],[83,48],[51,42],[47,12],[40,80],[40,69],[84,87]];
+function mapView(k){
+ const mode=k==='atlas/relief'?'p44':k==='atlas/planet'?'p43':'p42';
+ const pins=mode==='p43'?'':regionPoints.map(([x,y],i)=>'<a class="pin" aria-label="'+esc(names[lands[i]])+'" title="'+esc(names[lands[i]])+'" style="left:'+x+'%;top:'+y+'%" href="'+url(lands[i])+'">'+(i+1)+'</a>').join('');
+ const key=mode==='p43'?'<div><h2>Два полушария</h2><p>Слева видны зелёные долины и центральное море с Великим Водоворотом. Справа лежат выжженные земли и кольца ударных впадин.</p><div class="row">'+link('lore/Великое Падение')+link('lore/Экспедиции')+'</div></div>':'<div class="legend"><small>Семь государств</small>'+lands.map((t,i)=>'<a href="'+url(t)+'"><b>'+(i+1)+'</b>'+esc(names[t])+'<span>↗</span></a>').join('')+'</div>';
+ return lead('География','Атлас Этеры')+chips(k,[['atlas','Границы и пути'],['atlas/relief','Рельеф'],['atlas/planet','Оба полушария']])+'<div class="mapgrid '+(mode==='p43'?'planet':'')+'"><figure><div class="mapcanvas">'+pic(mode,'mapimage')+pins+'</div><figcaption>'+gallery[mode]+' · <button class="more" data-pic="'+mode+'">Увеличить карту ↗</button></figcaption></figure>'+key+'</div><div class="intro"><h2>Путевые очерки</h2></div>'+grid(tile('geography/Морские пути','p15','Гавани Авендора, берега Мары и острова Синдиката.'),tile('cities/Висячие угодья','p1','Дома и переходы среди крон Сильвы.'),tile('cities/Лабиринт Чешуи','p25','Многоярусный рынок столицы.'))+'<div class="intro"><h2>Регионы</h2></div>'+list(of('geography').concat(of('kingdoms'),['factions/Академия','lore/Экспедиции']))
+}
+const galleryPaths=['gallery/cities','gallery/maps','gallery/signs','gallery/ranks','gallery/people'];
+function artwork(k){
+ const sections=Object.keys(sets),cat=galleryPaths.indexOf(k);
+ return lead('Иллюстрации мира','Галерея Этеры','Открой изображение, чтобы увеличить его. Листать работы можно стрелками на клавиатуре.')+chips(k,[['gallery','Все работы'],...sections.map((c,i)=>[galleryPaths[i],c])])+sections.map((c,i)=>cat<0||i===cat?'<section class="collection"><div class="line"><h2>'+c+'</h2><a href="#'+['cities/index','atlas','lore/Символы','lore/Звания%20Альянса','peoples/index'][i]+'">'+['Читать о городах','В атлас','Символика','Иерархия Альянса','Народы Этеры'][i]+' →</a></div>'+plates(sets[c])+'</section>':'').join('')
+}
+function resetScale(){
+ viewer.querySelector('.zoomframe').classList.remove('enlarged');viewer.querySelector('.zoomframe').scrollTo(0,0);$('#zoom').textContent='Увеличить +'
+}
+function toggleZoom(){
+ const frame=viewer.querySelector('.zoomframe'),on=frame.classList.toggle('enlarged');$('#zoom').textContent=on?'Уместить −':'Увеличить +';
+ if(on){frame.scrollLeft=(frame.scrollWidth-frame.clientWidth)/2;frame.scrollTop=(frame.scrollHeight-frame.clientHeight)/2}
+}
+function showImage(pos){
+ if(!album.length)return;light=(pos+album.length)%album.length;const k=album[light],photo=viewer.querySelector('img');
+ resetScale();photo.src=img(k);photo.alt=gallery[k];viewer.querySelector('span').textContent=gallery[k]+' · '+(light+1)+' / '+album.length;
+ viewer.querySelectorAll('[data-dir]').forEach(b=>b.hidden=album.length===1);if(!viewer.open)viewer.showModal()
+}
+function openImage(k){
+ const visible=[...new Set([...page.querySelectorAll('[data-pic]')].map(el=>el.dataset.pic).filter(id=>photos.includes(id)))];
+ album=visible.length>1&&visible.includes(k)?visible:photos;showImage(album.indexOf(k))
+}
+$('#zoom').onclick=toggleZoom;viewer.querySelector('img').onclick=toggleZoom;
+
 function results(){
  let q=norm(input.value),scope=$('#scope').value;
  let a=keys.filter(k=>{let c=cat(k);return (scope==='archive'?c==='archive':scope==='rpg'?game.includes(c):scope==='world'?world.includes(c)||c==='main':c!=='archive')&&(!q||norm(names[k]+' '+terms[k]).includes(q))});
@@ -75,7 +109,7 @@ function tidy(box,k){
  let p=decode(s).replace(/^#|^\//,'').replace(/^data\//,'').replace(/\.md$/i,'').replace('facions/','factions/');
  if(!p)return cat(k)+'/index';
  if(Object.hasOwn(aliases,p))p=aliases[p];
- if(Object.hasOwn(names,p)||p==='rpg'||p==='world'||(p.endsWith('/index')&&Object.hasOwn(labels,cat(p))))return p;
+ if(Object.hasOwn(names,p)||p==='rpg'||p==='world'||['atlas','gallery'].includes(cat(p))||(p.endsWith('/index')&&Object.hasOwn(labels,cat(p))))return p;
  const name=norm(p.split('/').pop());return keys.find(t=>norm(t.split('/').pop())===name||norm(names[t])===name)
  };
  box.querySelectorAll('a').forEach(a=>{let href=a.getAttribute('href')||'';if(href.startsWith('https://'))return;let t=resolve(href);if(t)a.href=url(t);else a.replaceWith(a.textContent)});
@@ -83,10 +117,14 @@ function tidy(box,k){
 }
 async function article(k,id){
  let c=cat(k),arch=c==='archive',rpg=game.includes(c),legacy='archive/'+k;
- const response=await fetch('./'+encodeURI(refs[k])+'?v=atlas3');if(!response.ok)throw Error(k);
+ const response=await fetch('./'+encodeURI(refs[k])+'?v=editions5');if(!response.ok)throw Error(k);
  let md=await response.text();if(id!==version)return;
- const pics=art[k]||[],wide=pics.length&&photos.indexOf(pics[0])<5,other=pics.slice(wide?1:0);
+ const pics=art[k]||[],wide=pics.length&&landscape(pics[0]),other=pics.slice(wide?1:0);
  let alt='';
+ if(k==='factions/elysium-prime')alt+=link('cities/Сенат')+link('cities/Лабиринт Чешуи');
+ if(k==='lore/Символы')alt+=link('lore/Звания Альянса');
+ if(k==='factions/Симбиоз Сильва')alt+=link('cities/Висячие угодья');
+ if(k==='kingdoms/Авендор')alt+=link('geography/Морские пути');
  if(c==='peoples')alt+=link(k.replace('peoples/','ancestry/'),'НРИ · исходные характеристики');
  if(c==='ancestry')alt+=link(k.replace('ancestry/','peoples/'),'Книжная статья');
  if(k==='religions/Культ Багрового_Рассвета')legacy='archive/factions/Культ Багрового Рассвета';
@@ -97,9 +135,9 @@ async function article(k,id){
  const path=(c==='main'?link('world','Энциклопедия'):link(c+'/index',labels[c]));
  const note=arch?'Архивная статья. Здесь сохранены прежние версии событий и названий.':rpg&&!['gm_tools','rules'].includes(c)?'НРИ · Полный текст первой редакции. Игровые правила сохранены в исходном виде.':'';
  page.innerHTML='<div class="wrap"><div class="intro"><div class="crumb">'+link('','Главная')+'<span> / </span>'+path+'</div><h1>'+esc(names[k])+'</h1>'+(alt?'<div class="row">'+alt+'</div>':'')+(note?'<p class="note">'+note+'</p>':'')+'</div>'+
- (wide?'<figure>'+pic(pics[0],'wide')+'<figcaption>'+gallery[pics[0]]+' · художественная панорама</figcaption></figure>':'')+
+ (wide?'<figure>'+pic(pics[0],'wide')+'<figcaption>'+gallery[pics[0]]+'</figcaption></figure>':'')+
  '<div class="reading"><aside></aside><article class="prose">'+markup(md,k)+'</article></div>'+
- (other.length?'<section class="pics"><h2>Иллюстрации первой редакции</h2>'+plates(other)+'</section>':'')+'</div>'+
+ (other.length?'<section class="pics"><h2>Иллюстрации к статье</h2>'+plates(other)+'</section>':'')+'</div>'+
  (related.length?section('Читайте дальше',list(related),'',true):'');
  const box=$('.prose');tidy(box,k);const headings=[...box.querySelectorAll('h2')];
  $('aside').innerHTML=(headings.length?'<small>В статье</small>'+headings.map((h,i)=>'<button data-jump="'+i+'">'+esc(h.textContent)+'</button>').join('')+'<hr>':'')+path+(rpg?link('rpg','Все правила'):link('atlas','Атлас'))+alt;
@@ -108,7 +146,7 @@ async function article(k,id){
 function closeMenu(){$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}
 async function route(){
  const id=++version;closeMenu();search.close();viewer.close();let k=decode(location.hash.slice(1));if(Object.hasOwn(aliases,k))k=aliases[k];
- const zone=game.includes(cat(k))?'rpg':cat(k)==='gallery'?'gallery':cat(k)==='characters'?'characters/index':k==='atlas'?'atlas':k?'world':'';
+ const zone=game.includes(cat(k))?'rpg':cat(k)==='gallery'?'gallery':cat(k)==='characters'?'characters/index':cat(k)==='atlas'?'atlas':k?'world':'';
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+zone));
  document.title='Хроники Этеры · Энциклопедия мира';window.scrollTo(0,0);
  try{
@@ -121,7 +159,7 @@ async function route(){
 document.addEventListener('click',e=>{
  let btn=e.target.closest('[data-pic],[data-step],[data-close],[data-dir],[data-jump],a');if(!btn)return;
  let d=btn.dataset;if(btn.tagName==='A'){closeMenu();search.close();if(btn.hash===location.hash)window.scrollTo(0,0)}
- if(d.pic)showImage(photos.indexOf(d.pic));if(d.dir)showImage(light+Number(d.dir));
+ if(d.pic)openImage(d.pic);if(d.dir)showImage(light+Number(d.dir));
  if(d.step){slide=(slide+Number(d.step)+slides.length)%slides.length;$('#hero').innerHTML=hero()}
  if(d.close!==undefined)btn.closest('dialog').close();
  if(d.jump!==undefined)document.querySelectorAll('.prose h2')[Number(d.jump)].scrollIntoView()
@@ -135,7 +173,7 @@ document.addEventListener('keydown',e=>{
  if(!search.open&&e.key==='/'){e.preventDefault();openSearch()}
  if(e.key==='Escape')closeMenu()
 });
-fetch('./data/search.json?v=atlas3').then(r=>r.json()).then(data=>{
- ({names,refs,labels,gallery,art,terms,aliases}=data);labels.main="О мире";keys=Object.keys(names);photos=Object.keys(gallery);
+fetch('./data/search.json?v=editions5').then(r=>r.json()).then(data=>{
+ ({names,refs,labels,gallery,art,terms,aliases,sets}=data);labels.main="О мире";keys=Object.keys(names);photos=Object.keys(gallery);
  window.addEventListener('hashchange',route);route()
 }).catch(()=>{page.innerHTML='<div class="wrap intro">Не удалось получить оглавление. <button onclick="location.reload()">Загрузить снова</button></div>'})
