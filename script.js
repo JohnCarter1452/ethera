@@ -77,7 +77,7 @@ function showImage(pos){
 }
 function openImage(k){
  const visible=[...new Set([...page.querySelectorAll('[data-pic]')].map(el=>el.dataset.pic).filter(id=>photos.includes(id)))];
- album=visible.length>1&&visible.includes(k)?visible:photos;showImage(album.indexOf(k))
+ album=visible.includes(k)&&(visible.length>1||page.querySelector('.portraits'))?visible:photos;showImage(album.indexOf(k))
 }
 $('#zoom').onclick=toggleZoom;viewer.querySelector('img').onclick=toggleZoom;
 
@@ -113,13 +113,13 @@ function tidy(box,k){
  const name=norm(p.split('/').pop());return keys.find(t=>norm(t.split('/').pop())===name||norm(names[t])===name)
  };
  box.querySelectorAll('a').forEach(a=>{let href=a.getAttribute('href')||'';if(href.startsWith('https://'))return;let t=resolve(href);if(t)a.href=url(t);else a.replaceWith(a.textContent)});
- box.querySelectorAll('img').forEach(i=>{let key=decode(i.getAttribute('src')||'').split('/').pop().replace(/\.png$/i,'');if(Object.hasOwn(gallery,key)){i.src=img(key);i.dataset.pic=key;i.alt=gallery[key];i.loading='lazy'}else if(!['копье','лук','лук2'].includes(key))i.remove()});
+ box.querySelectorAll('img').forEach(i=>{let key=decode(i.getAttribute('src')||'').split('/').pop().replace(/\.png$/i,'');if(key==="Игнисиец"&&art[k]?.includes(key)){i.remove();return}if(Object.hasOwn(gallery,key)){i.src=img(key);i.dataset.pic=key;i.alt=gallery[key];i.loading='lazy'}else if(!['копье','лук','лук2'].includes(key))i.remove()});
 }
 async function article(k,id){
  let c=cat(k),arch=c==='archive',rpg=game.includes(c),legacy='archive/'+k;
- const response=await fetch('./'+encodeURI(refs[k])+'?v=world6');if(!response.ok)throw Error(k);
+ const response=await fetch('./'+encodeURI(refs[k])+'?v=peoples7');if(!response.ok)throw Error(k);
  let md=await response.text();if(id!==version)return;
- const pics=art[k]||[],wide=pics.length&&landscape(pics[0]),other=pics.slice(wide?1:0);
+ const people=c==="peoples"||c==="ancestry",pics=art[k]||[],wide=!people&&pics.length&&landscape(pics[0]),other=pics.slice(wide?1:0);
  let alt='';
  if(k==='factions/elysium-prime')alt+=link('cities/Сенат')+link('cities/Лабиринт Чешуи');
  if(k==='lore/Символы')alt+=link('lore/Звания Альянса');
@@ -135,9 +135,10 @@ async function article(k,id){
  const path=(c==='main'?link('world','Энциклопедия'):link(c+'/index',labels[c]));
  const note=arch?'Архивная статья. Здесь сохранены прежние версии событий и названий.':rpg&&!['gm_tools','rules'].includes(c)?'НРИ · Первая редакция. Игровые правила сохранены в исходном виде.':'';
  page.innerHTML='<div class="wrap"><div class="intro"><div class="crumb">'+link('','Главная')+'<span> / </span>'+path+'</div><h1>'+esc(names[k])+'</h1>'+(alt?'<div class="row">'+alt+'</div>':'')+(note?'<p class="note">'+note+'</p>':'')+'</div>'+
+ (people&&pics.length?'<div class="portraits">'+plates(pics)+'</div>':'')+
  (wide?'<figure>'+pic(pics[0],'wide')+'<figcaption>'+gallery[pics[0]]+'</figcaption></figure>':'')+
  '<div class="reading"><aside></aside><article class="prose">'+markup(md,k)+'</article></div>'+
- (other.length?'<section class="pics"><h2>Иллюстрации к статье</h2>'+plates(other)+'</section>':'')+'</div>'+
+ (!people&&other.length?'<section class="pics"><h2>Иллюстрации к статье</h2>'+plates(other)+'</section>':'')+'</div>'+
  (related.length?section('Читайте дальше',list(related),'',true):'');
  const box=$('.prose');tidy(box,k);const headings=[...box.querySelectorAll('h2')];
  $('aside').innerHTML=(headings.length?'<small>В статье</small>'+headings.map((h,i)=>'<button data-jump="'+i+'">'+esc(h.textContent)+'</button>').join('')+'<hr>':'')+path+(rpg?link('rpg','Все правила'):link('atlas','Атлас'))+alt;
@@ -173,7 +174,7 @@ document.addEventListener('keydown',e=>{
  if(!search.open&&e.key==='/'){e.preventDefault();openSearch()}
  if(e.key==='Escape')closeMenu()
 });
-fetch('./data/search.json?v=world6').then(r=>r.json()).then(data=>{
+fetch('./data/search.json?v=peoples7').then(r=>r.json()).then(data=>{
  ({names,refs,labels,gallery,art,terms,aliases,sets}=data);labels.main="О мире";keys=Object.keys(names);photos=Object.keys(gallery);
  window.addEventListener('hashchange',route);route()
 }).catch(()=>{page.innerHTML='<div class="wrap intro">Не удалось получить оглавление. <button onclick="location.reload()">Загрузить снова</button></div>'})

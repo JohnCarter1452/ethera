@@ -14,3 +14,9 @@
 .collection{padding:28px 0}.gallery button{width:100%}.gallery .pan img{aspect-ratio:2;object-position:center}.gallery .market{grid-column:1/-1}.gallery .market img{aspect-ratio:auto}.gallery .portrait img{aspect-ratio:2/3;object-fit:contain}.gallery .flag img,.gallery .sheet img{aspect-ratio:1;object-fit:contain}.gallery button.sheet{grid-column:span 2}.gallery .sheet img{aspect-ratio:auto}.gallery .portrait figure,.gallery .flag figure{background:#e5e6df}
 button.wide img{aspect-ratio:auto;max-height:65vh;object-fit:contain}.zoomframe{height:73dvh;overflow:auto;overscroll-behavior:contain}#viewer .zoomframe img{height:100%;width:100%;object-fit:contain;cursor:zoom-in}#viewer .zoomframe.enlarged img{width:max(180%,1100px);max-height:none;height:auto;cursor:zoom-out}#viewer #zoom{width:auto;white-space:nowrap;font-size:14px;padding:0 14px;border-radius:24px}#viewer button{flex:none}#viewer span{text-align:center}#viewer>button{z-index:2}
 @media(max-width:850px){.mapgrid,.mapgrid.planet{grid-template-columns:1fr;gap:22px}.pin{width:26px;height:26px;font-size:12px}.legend a{padding:10px 0}.atlasBanner:before{background:#071f2b99}.zoomframe{height:68dvh}#viewer div{padding:10px;gap:8px;font-size:13px;flex-wrap:wrap}#viewer span{order:-1;width:100%}#viewer #zoom{order:1}#viewer button:last-child{order:2}.controls{letter-spacing:0}.controls button{flex:none}.controls span{white-space:nowrap}.controls a{max-width:40%}}
+
+.portraits .gallery{display:flex;flex-wrap:wrap;justify-content:center;gap:20px 16px;margin:0 auto 32px}
+.portraits .gallery button.portrait{width:min(210px,calc(50% - 8px));text-align:center}
+.portraits .gallery button.portrait:only-child{width:min(215px,68%)}
+.portraits .gallery b{font-size:clamp(16px,2vw,19px);line-height:1.2;padding-top:9px}
+@media(min-width:760px){.portraits .gallery button.portrait{width:min(210px,calc(25% - 12px))}}
