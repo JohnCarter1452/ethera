@@ -20,3 +20,24 @@ button.wide img{aspect-ratio:auto;max-height:65vh;object-fit:contain}.zoomframe{
 .portraits .gallery button.portrait:only-child{width:min(215px,68%)}
 .portraits .gallery b{font-size:clamp(16px,2vw,19px);line-height:1.2;padding-top:9px}
 @media(min-width:760px){.portraits .gallery button.portrait{width:min(210px,calc(25% - 12px))}}
+
+.targon-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px 22px}
+.targon-card{border-bottom:1px solid var(--line);font-size:18px;line-height:1.55}
+.targon-card button{display:block;width:100%;cursor:zoom-in}
+.targon-card button img{height:auto;margin:0;object-fit:contain}
+.targon-card h3{margin:16px 0 6px}
+.targon-card small{display:block;color:var(--teal);font:600 14px/1.5 system-ui;margin-bottom:12px}
+.targon-card p{margin-bottom:14px}
+.targon-page table{width:100%;display:table;table-layout:fixed}
+.targon-page td,.targon-page th{min-width:0;overflow-wrap:anywhere;hyphens:auto;vertical-align:top}
+.targon-page table:first-of-type td:nth-child(3){font-variant-numeric:tabular-nums}
+@media(max-width:680px){
+.targon-page table:first-of-type,.targon-page table:first-of-type tbody{display:block}
+.targon-page table:first-of-type tr{display:grid;grid-template-columns:1fr 1fr}
+.targon-page table:first-of-type tr>*{border-width:0 0 1px}
+.targon-page table:first-of-type tr>:nth-child(2){grid-area:2/1}
+.targon-page table:first-of-type tr>:nth-child(3){grid-area:1/2}
+.targon-page table:first-of-type thead{display:none}
+.targon-page table:first-of-type td:nth-child(odd){background:#e3e9e2;font-weight:600}
+.targon-page table:first-of-type td{padding:9px 6px;font-size:14px}
+}
