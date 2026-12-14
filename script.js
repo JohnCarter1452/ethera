@@ -14,7 +14,8 @@ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const norm=s=>s.toLowerCase().replaceAll('ё','е').replace(/[_‐‑–—-]/g,' ').replace(/\s+/g,' ').trim();
 const url=k=>'#'+encodeURI(k), cat=k=>k.split('/')[0], of=c=>keys.filter(k=>cat(k)===c);
 const link=(k,label)=>'<a href="'+url(k)+'">'+esc(label||names[k])+'</a>';
-const img=k=>k.endsWith('.jpg')?'./images/targons/'+k:/^p[0-9]+$/.test(k)?'./images/atlas/'+k+'.jpg':'./images/'+encodeURIComponent(k)+'.png';
+const cropImages=new Set(["1000063589.jpg","1000063590.jpg","1000063591.jpg","1000063621.jpg","1000063622.jpg","1000063623.jpg","1000063624.jpg","1000063625.jpg"]);
+const img=k=>cropImages.has(k)?'./images/crops/'+k:k.endsWith('.jpg')?'./images/targons/'+k:/^p[0-9]+$/.test(k)?'./images/atlas/'+k+'.jpg':'./images/'+encodeURIComponent(k)+'.png';
 const pic=(k,cls='')=>'<button class="'+cls+'" data-pic="'+esc(k)+'"><img loading="lazy" src="'+img(k)+'" alt="'+esc(gallery[k])+'"></button>';
 const plate=k=>'<button data-pic="'+esc(k)+'" class="'+photoClass(k)+'"><figure><img loading="lazy" src="'+img(k)+'" alt="'+esc(gallery[k])+'"></figure><b>'+esc(gallery[k])+'</b></button>';
 const plates=a=>'<div class="gallery">'+a.map(plate).join('')+'</div>';
@@ -117,7 +118,7 @@ function tidy(box,k){
 }
 async function article(k,id){
  let c=cat(k),arch=c==='archive',rpg=game.includes(c),legacy='archive/'+k;
- const response=await fetch('./'+encodeURI(refs[k])+'?v=targon8');if(!response.ok)throw Error(k);
+ const response=await fetch('./'+encodeURI(refs[k])+'?v=crops9');if(!response.ok)throw Error(k);
  let md=await response.text();if(id!==version)return;
  const people=c==="peoples"||c==="ancestry",pics=art[k]||[],wide=!people&&pics.length&&landscape(pics[0]),other=pics.slice(wide?1:0);
  let alt='';
@@ -131,13 +132,13 @@ async function article(k,id){
  if(['religions/Путь Равновесия','religions/Церковь Грядущего Рассвета'].includes(k))legacy='archive/factions/'+k.split('/')[1];
  if(names[legacy])alt+=link(legacy,'Первая редакция');
  if(arch&&names[aliases[k.slice(8)]||k.slice(8)])alt+=link(aliases[k.slice(8)]||k.slice(8),'Новая редакция');
- const related=(k==='bestiary/Таргон'?['nature/Фауна','kingdoms/Авендор','kingdoms/Реверон']:companions[c]||of(c)).filter(x=>x!==k).slice(0,3);
+ const related=(k==='nature/Культуры'?['nature/Флора','nature/Ресурсы','bestiary/Таргон']:k==='bestiary/Таргон'?['nature/Фауна','kingdoms/Авендор','kingdoms/Реверон']:companions[c]||of(c)).filter(x=>x!==k).slice(0,3);
  const path=(c==='main'?link('world','Энциклопедия'):link(c+'/index',labels[c]));
  const note=arch?'Архивная статья. Здесь сохранены прежние версии событий и названий.':rpg&&!['gm_tools','rules'].includes(c)?'НРИ · Первая редакция. Игровые правила сохранены в исходном виде.':'';
- page.innerHTML='<div class="wrap"><div class="intro"><div class="crumb">'+link('','Главная')+'<span> / </span>'+path+'</div><h1>'+esc(names[k])+'</h1>'+(alt?'<div class="row">'+alt+'</div>':'')+(note?'<p class="note">'+note+'</p>':'')+'</div>'+
+ page.innerHTML='<div class="wrap"><div class="intro"><div class="crumb">'+link('','Главная')+'<span> / </span>'+path+'</div><h1'+(k==='nature/Культуры'?' class="crop-title"':'')+'>'+esc(names[k])+'</h1>'+(alt?'<div class="row">'+alt+'</div>':'')+(note?'<p class="note">'+note+'</p>':'')+'</div>'+
  (people&&pics.length?'<div class="portraits">'+plates(pics)+'</div>':'')+
  (wide?'<figure>'+pic(pics[0],'wide')+'<figcaption>'+gallery[pics[0]]+'</figcaption></figure>':'')+
- '<div class="reading"><aside></aside><article class="prose'+(k==='bestiary/Таргон'?' targon-page':'')+'">'+markup(md,k)+'</article></div>'+
+ '<div class="reading"><aside></aside><article class="prose'+(k==='bestiary/Таргон'?' targon-page':k==='nature/Культуры'?' crop-page':'')+'">'+markup(md,k)+'</article></div>'+
  (!people&&other.length?'<section class="pics"><h2>Иллюстрации к статье</h2>'+plates(other)+'</section>':'')+'</div>'+
  (related.length?section('Читайте дальше',list(related),'',true):'');
  const box=$('.prose');tidy(box,k);const headings=[...box.querySelectorAll('h2')];
@@ -174,7 +175,7 @@ document.addEventListener('keydown',e=>{
  if(!search.open&&e.key==='/'){e.preventDefault();openSearch()}
  if(e.key==='Escape')closeMenu()
 });
-fetch('./data/search.json?v=targon8').then(r=>r.json()).then(data=>{
+fetch('./data/search.json?v=crops9').then(r=>r.json()).then(data=>{
  ({names,refs,labels,gallery,art,terms,aliases,sets}=data);labels.main="О мире";keys=Object.keys(names);photos=Object.keys(gallery).filter(x=>!x.endsWith('.jpg'));
  window.addEventListener('hashchange',route);route()
 }).catch(()=>{page.innerHTML='<div class="wrap intro">Не удалось получить оглавление. <button onclick="location.reload()">Загрузить снова</button></div>'})

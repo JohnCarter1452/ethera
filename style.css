@@ -41,3 +41,17 @@ button.wide img{aspect-ratio:auto;max-height:65vh;object-fit:contain}.zoomframe{
 .targon-page table:first-of-type td:nth-child(odd){background:#e3e9e2;font-weight:600}
 .targon-page table:first-of-type td{padding:9px 6px;font-size:14px}
 }
+
+.crop-title{font-size:clamp(26px,5vw,68px);overflow-wrap:anywhere;hyphens:auto}
+.crop-page .crop-plate{margin:1.3em 0 1.6em}
+.crop-plate button{display:block;width:100%;cursor:zoom-in}
+.crop-plate button img{margin:0;height:auto;max-height:none}
+.crop-plate figcaption{margin-top:9px;font:14px/1.5 system-ui;color:#476669}
+.crop-page table{display:table;table-layout:fixed;width:100%}
+.crop-page th,.crop-page td{min-width:0;vertical-align:top;overflow-wrap:anywhere;hyphens:auto}
+.crop-page table:first-of-type th:nth-child(2){width:43%}
+@media(max-width:540px){
+.crop-title{font-size:clamp(22px,6.6vw,35px)}
+.crop-page th,.crop-page td{padding:8px 5px;font-size:13px}
+.crop-page table:first-of-type th:nth-child(2){width:39%}
+}
