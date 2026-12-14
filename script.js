@@ -32,7 +32,7 @@ function home(){
  section('На карте мира','<a class="atlasBanner" href="#atlas"><img loading="lazy" src="'+img('p43')+'" alt="Этера · оба полушария"><div><small>Интерактивный атлас</small><h2>От Пиков Эйры до Дюн Игниса</h2><span>Открыть карты →</span></div></a>','',true)+
  section('Мир и его история',groups(world),link('world','Все статьи →'),false)+
  section('Столица крупным планом',grid(tile('cities/Сенат','p40','Шестьдесят лож, центральный зал и галереи.'),tile('cities/Лабиринт Чешуи','p25','Торговые ряды под верхними дорогами.'),tile('factions/Архитектура Элизиума','p14','Камень, свет и переплетение крыш.')),link('gallery','Все иллюстрации →'),true)+
- section('С чего начать',grid(tile('lore/Летосчисление','p13','От исчезновения Предтеч до основания единой Империи.'),tile('bestiary/Карваксы','north','Как устроены крылья карваксов и что связывает их с эйритами.'),tile('cities/Висячие угодья','p1','Как устроены дома, переходы и сады в кронах Сильвы.')))+
+ section('С чего начать',grid(tile('lore/Летосчисление','p13','От исчезновения Предтеч до основания единой Империи.'),tile('bestiary/Карваксы','p54','Как различить четыре разновидности карвакса по окраске крыльев и форме гребня.'),tile('cities/Висячие угодья','p1','Как устроены дома, переходы и сады в кронах Сильвы.')))+
  section('Настольная ролевая игра',groups(game.slice(0,4)),link('rpg','К правилам НРИ →'),true)
 }
 function snippet(k,q=''){
@@ -159,7 +159,7 @@ function mountClock(box){
 }
 async function article(k,id){
  let c=cat(k),arch=c==='archive',rpg=game.includes(c),legacy='archive/'+k;
- const response=await fetch('./'+encodeURI(refs[k])+'?v=everon3674');if(!response.ok)throw Error(k);
+ const response=await fetch('./'+encodeURI(refs[k])+'?v=karvaks3451');if(!response.ok)throw Error(k);
  let md=await response.text();if(id!==version)return;
  const people=c==="peoples"||c==="ancestry",pics=art[k]||[],wide=!people&&pics.length&&landscape(pics[0]),other=pics.slice(wide?1:0);
  let alt='';
@@ -231,7 +231,7 @@ document.addEventListener('keydown',e=>{
  if(!search.open&&e.key==='/'){e.preventDefault();openSearch()}
  if(e.key==='Escape')closeMenu()
 });
-fetch('./data/search.json?v=everon3674').then(r=>r.json()).then(data=>{
+fetch('./data/search.json?v=karvaks3451').then(r=>r.json()).then(data=>{
  ({names,refs,labels,gallery,art,terms,aliases,sets}=data);labels.main="О мире";keys=Object.keys(names);photos=Object.keys(gallery).filter(x=>!x.endsWith('.jpg'));
  window.addEventListener('hashchange',route);route()
 }).catch(()=>{page.innerHTML='<div class="wrap intro">Не удалось получить оглавление. <button onclick="location.reload()">Загрузить снова</button></div>'})

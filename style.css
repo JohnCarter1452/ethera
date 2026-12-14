@@ -98,8 +98,15 @@ button.wide img{aspect-ratio:auto;max-height:65vh;object-fit:contain}.zoomframe{
 .capital-key h2{margin:.25em 0 .5em}
 .capital-key p{color:#40585c;line-height:1.6;margin:0 0 .8em}
 .capital-key .row{margin-bottom:0}
-#viewer .zoomframe.enlarged img[src$="/p53.jpg"]{width:max(180%,1536px)}
+#viewer .zoomframe.enlarged img:is([src$="/p53.jpg"],[src$="/p54.jpg"],[src$="/p55.jpg"]){width:max(180%,1536px)}
 @media(max-width:540px){
  .prose .everon-pair{gap:12px}
  .prose [data-plates] b{font-size:16px}
 }
+
+/* Иллюстрации в тексте бестиария */
+.prose .field-plate{display:block;margin:1.3em 0 1.6em}
+.prose .field-plate img{aspect-ratio:auto}
+.prose .field-plate button:hover img{transform:none}
+.prose .field-plate b{font:14px/1.5 system-ui;color:#476669}
+.prose .field-plate button:hover b{color:var(--teal)}
