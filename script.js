@@ -54,11 +54,23 @@ let sets,album=[];
 const landscape=k=>['p13','p14','p15','p17','p1','p25','p6','p40','p50','p43','north'].includes(k);
 const photoClass=k=>k==='p25'?'market':landscape(k)?'pan':sets['Карты'].includes(k)?'sheet':sets['Символы'].includes(k)?'flag':'portrait';
 const regionPoints=[[26,34],[83,48],[51,42],[47,12],[40,80],[40,69],[84,87]];
+const atlasSheets=[
+ ['atlas','Границы и пути','p42'],
+ ['atlas/relief','Рельеф','p44'],
+ ['atlas/planet','Оба полушария','p43'],
+ ['atlas/elysium-prime','Элизиум-Прайм','p53']
+];
 function mapView(k){
- const mode=k==='atlas/relief'?'p44':k==='atlas/planet'?'p43':'p42';
- const pins=mode==='p43'?'':regionPoints.map(([x,y],i)=>'<a class="pin" aria-label="'+esc(names[lands[i]])+'" title="'+esc(names[lands[i]])+'" style="left:'+x+'%;top:'+y+'%" href="'+url(lands[i])+'">'+(i+1)+'</a>').join('');
- const key=mode==='p43'?'<div><h2>Два полушария</h2><p>Слева видны зелёные долины и центральное море с Великим Водоворотом. Справа лежат выжженные земли и кольца ударных впадин.</p><div class="row">'+link('lore/Великое Падение')+link('lore/Экспедиции')+'</div></div>':'<div class="legend"><small>Семь государств</small>'+lands.map((t,i)=>'<a href="'+url(t)+'"><b>'+(i+1)+'</b>'+esc(names[t])+'<span>↗</span></a>').join('')+'</div>';
- return lead('География','Атлас Этеры')+chips(k,[['atlas','Границы и пути'],['atlas/relief','Рельеф'],['atlas/planet','Оба полушария']])+'<div class="mapgrid '+(mode==='p43'?'planet':'')+'"><figure><div class="mapcanvas">'+pic(mode,'mapimage')+pins+'</div><figcaption>'+gallery[mode]+' · <button class="more" data-pic="'+mode+'">Увеличить карту ↗</button></figcaption></figure>'+key+'</div><div class="intro"><h2>Путевые очерки</h2></div>'+grid(tile('geography/Морские пути','p15','Гавани Авендора, берега Мары и острова Синдиката.'),tile('cities/Висячие угодья','p1','Дома и переходы среди крон Сильвы.'),tile('cities/Лабиринт Чешуи','p25','Многоярусный рынок столицы.'))+'<div class="intro"><h2>Регионы</h2></div>'+list(of('geography').concat(of('kingdoms'),['factions/Академия','lore/Экспедиции']))
+ const [,,mode]=atlasSheets.find(([route])=>route===k)||atlasSheets[0];
+ const showRegions=mode==='p42'||mode==='p44';
+ const pins=!showRegions?'':regionPoints.map(([x,y],i)=>'<a class="pin" aria-label="'+esc(names[lands[i]])+'" title="'+esc(names[lands[i]])+'" style="left:'+x+'%;top:'+y+'%" href="'+url(lands[i])+'">'+(i+1)+'</a>').join('');
+ const key=mode==='p53'?
+  '<div class="capital-key"><small>Столица Альянса Эверон</small><h2>Элизиум-Прайм</h2>'+
+  '<p>Кольцевые магистрали окружают здание Сената. От него на север к административному кварталу и на юг к городским воротам ведут радиальные дороги.</p>'+
+  '<p>На разрезе слева внизу видны шесть основных уровней города и три подземных.</p>'+
+  '<div class="row">'+link('factions/elysium-prime','О городе')+link('cities/Районы Элизиума','Районы')+link('cities/Сенат','Сенат')+'</div></div>':
+  mode==='p43'?'<div><h2>Два полушария</h2><p>Слева видны зелёные долины и центральное море с Великим Водоворотом. Справа лежат выжженные земли и кольца ударных впадин.</p><div class="row">'+link('lore/Великое Падение')+link('lore/Экспедиции')+'</div></div>':'<div class="legend"><small>Семь государств</small>'+lands.map((t,i)=>'<a href="'+url(t)+'"><b>'+(i+1)+'</b>'+esc(names[t])+'<span>↗</span></a>').join('')+'</div>';
+ return lead('География','Атлас Этеры')+chips(k,atlasSheets)+'<div class="mapgrid '+(showRegions?'':'planet')+'"><figure><div class="mapcanvas">'+pic(mode,'mapimage')+pins+'</div><figcaption>'+gallery[mode]+' · <button class="more" data-pic="'+mode+'">Увеличить карту ↗</button></figcaption></figure>'+key+'</div><div class="intro"><h2>Путевые очерки</h2></div>'+grid(tile('geography/Морские пути','p15','Гавани Авендора, берега Мары и острова Синдиката.'),tile('cities/Висячие угодья','p1','Дома и переходы среди крон Сильвы.'),tile('cities/Лабиринт Чешуи','p25','Многоярусный рынок столицы.'))+'<div class="intro"><h2>Регионы</h2></div>'+list(of('geography').concat(of('kingdoms'),['factions/Академия','lore/Экспедиции']))
 }
 const galleryPaths=['gallery/cities','gallery/maps','gallery/signs','gallery/ranks','gallery/people'];
 function artwork(k){
@@ -147,12 +159,13 @@ function mountClock(box){
 }
 async function article(k,id){
  let c=cat(k),arch=c==='archive',rpg=game.includes(c),legacy='archive/'+k;
- const response=await fetch('./'+encodeURI(refs[k])+'?v=time12');if(!response.ok)throw Error(k);
+ const response=await fetch('./'+encodeURI(refs[k])+'?v=everon3674');if(!response.ok)throw Error(k);
  let md=await response.text();if(id!==version)return;
  const people=c==="peoples"||c==="ancestry",pics=art[k]||[],wide=!people&&pics.length&&landscape(pics[0]),other=pics.slice(wide?1:0);
  let alt='';
- if(k==='factions/elysium-prime')alt+=link('cities/Сенат')+link('cities/Лабиринт Чешуи');
- if(k==='lore/Символы')alt+=link('lore/Звания Альянса');
+ if(k==='factions/elysium-prime')alt+=link('atlas/elysium-prime','Карта столицы')+link('cities/Сенат')+link('cities/Лабиринт Чешуи');
+ if(k==='factions/Альянс Эверон')alt+=link('lore/Символы','Символ и флаг')+link('atlas/elysium-prime','Карта столицы');
+ if(k==='lore/Символы')alt+=link('factions/Альянс Эверон')+link('lore/Звания Альянса');
  if(k==='factions/Симбиоз Сильва')alt+=link('cities/Висячие угодья');
  if(k==='kingdoms/Авендор')alt+=link('geography/Морские пути');
  if(c==='peoples')alt+=link(k.replace('peoples/','ancestry/'),'НРИ · исходные характеристики');
@@ -170,7 +183,21 @@ async function article(k,id){
  '<div class="reading"><aside></aside><article class="prose'+(k==='lore/Время'?' time-page':k==='bestiary/Таргон'?' targon-page':k==='bestiary/Тарис'?' taris-page':k==='nature/Культуры'?' crop-page':'')+'">'+markup(md,k)+'</article></div>'+
  (!people&&other.length?'<section class="pics"><h2>Иллюстрации к статье</h2>'+plates(other)+'</section>':'')+'</div>'+
  (related.length?section('Читайте дальше',list(related),'',true):'');
- const box=$('.prose');tidy(box,k);if(k==="lore/Время")mountClock(box);const headings=[...box.querySelectorAll('h2')];
+ const box=$('.prose');tidy(box,k);
+ // Place selected illustrations next to their text, leaving only the others in the closing gallery.
+ const appendix=page.querySelector('.pics');
+ if(appendix){
+  const cards=new Map([...appendix.querySelectorAll('button[data-pic]')].map(b=>[b.dataset.pic,b]));
+  box.querySelectorAll('[data-plates]').forEach(group=>{
+   for(const key of group.dataset.plates.split(' ')){
+    const card=cards.get(key);
+    if(card)group.append(card);
+   }
+  });
+  if(!appendix.querySelector('[data-pic]'))appendix.remove();
+ }
+ if(k==="lore/Время")mountClock(box);
+ const headings=[...box.querySelectorAll('h2')];
  $('aside').innerHTML=(headings.length?'<small>В статье</small>'+headings.map((h,i)=>'<button data-jump="'+i+'">'+esc(h.textContent)+'</button>').join('')+'<hr>':'')+path+(rpg?link('rpg','Все правила'):link('atlas','Атлас'))+alt;
  document.title=names[k]+' · Хроники Этеры'
 }
@@ -204,7 +231,7 @@ document.addEventListener('keydown',e=>{
  if(!search.open&&e.key==='/'){e.preventDefault();openSearch()}
  if(e.key==='Escape')closeMenu()
 });
-fetch('./data/search.json?v=time12').then(r=>r.json()).then(data=>{
+fetch('./data/search.json?v=everon3674').then(r=>r.json()).then(data=>{
  ({names,refs,labels,gallery,art,terms,aliases,sets}=data);labels.main="О мире";keys=Object.keys(names);photos=Object.keys(gallery).filter(x=>!x.endsWith('.jpg'));
  window.addEventListener('hashchange',route);route()
 }).catch(()=>{page.innerHTML='<div class="wrap intro">Не удалось получить оглавление. <button onclick="location.reload()">Загрузить снова</button></div>'})
