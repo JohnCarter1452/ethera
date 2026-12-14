@@ -55,3 +55,13 @@ button.wide img{aspect-ratio:auto;max-height:65vh;object-fit:contain}.zoomframe{
 .crop-page th,.crop-page td{padding:8px 5px;font-size:13px}
 .crop-page table:first-of-type th:nth-child(2){width:39%}
 }
+
+.taris-plate button{display:block;width:100%;cursor:zoom-in}
+.taris-plate button img{width:100%;height:auto;margin:0 0 14px;max-height:none}
+.taris-plate+p{font:15px/1.6 system-ui;color:var(--teal)}
+.taris-page>table{display:table;width:100%;table-layout:fixed}
+.taris-page td,.taris-page th{overflow-wrap:anywhere;min-width:0;vertical-align:top}
+.taris-page .breed-scroll{overflow-x:auto;margin-bottom:24px}
+.breed-scroll table{display:table;min-width:720px;width:100%;margin:0;font-size:14px}
+.breed-scroll th:first-child{position:sticky;left:0;width:18%;background:#e3e9e2}
+@media(max-width:760px){.breed-scroll th,.breed-scroll td{padding:8px}.breed-scroll:before{content:"Проведи по таблице, чтобы сравнить породы →";display:block;position:sticky;left:0;font:13px/1.5 system-ui;color:var(--teal);margin-bottom:10px}}
