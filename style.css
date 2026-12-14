@@ -65,3 +65,23 @@ button.wide img{aspect-ratio:auto;max-height:65vh;object-fit:contain}.zoomframe{
 .breed-scroll table{display:table;min-width:720px;width:100%;margin:0;font-size:14px}
 .breed-scroll th:first-child{position:sticky;left:0;width:18%;background:#e3e9e2}
 @media(max-width:760px){.breed-scroll th,.breed-scroll td{padding:8px}.breed-scroll:before{content:"Проведи по таблице, чтобы сравнить породы →";display:block;position:sticky;left:0;font:13px/1.5 system-ui;color:var(--teal);margin-bottom:10px}}
+
+.time-page table{display:table;table-layout:fixed;width:100%}
+.time-page td,.time-page th{min-width:0;overflow-wrap:anywhere;hyphens:auto;vertical-align:top}
+.time-facts{border-block:1px solid var(--line);margin:25px 0;padding:16px 0}
+.time-facts summary{font:26px var(--serif);cursor:pointer;color:var(--teal)}
+.time-facts dl{display:grid;grid-template-columns:40% 60%;font:15px/1.5 system-ui;margin-bottom:0}
+.time-facts dt,.time-facts dd{border-top:1px solid var(--line);padding:8px 6px;margin:0}
+.time-facts dt{font-weight:600;color:var(--teal)}
+.time-plate button{display:block;width:100%;cursor:zoom-in}
+.time-plate button img{height:auto;margin:0;max-height:none}
+.time-plate figcaption{margin:8px 0 22px;font:14px/1.5 system-ui;color:#476669}
+.ring-demo{background:#10272d;color:#faf4e6;text-align:center;padding:22px 10px}
+.ring-face,.ring-controls{display:flex;align-items:center;justify-content:center;gap:1%;flex-wrap:wrap}
+.ring-face{font:28px var(--serif);color:#e1c28c;max-width:490px;margin:auto}
+.ring-symbol{width:13%;aspect-ratio:170/248;background:url('./images/time/ethera-digits.jpg') no-repeat;background-size:903.5294% auto}
+.ring-demo output{display:block;font:24px/1.8 var(--serif);letter-spacing:.12em}
+.ring-controls{gap:8px;margin-top:10px}
+.ring-controls button{font:15px system-ui;border:1px solid #749494;border-radius:24px;padding:9px 13px}
+.ring-controls button:hover,.ring-controls button:last-child{background:var(--gold);color:var(--ink)}
+@media(max-width:550px){.time-page td,.time-page th,.time-facts dt,.time-facts dd{font-size:14px;padding:7px 5px}.ring-controls button{font-size:14px;padding:8px 10px}}
