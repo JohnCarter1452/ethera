@@ -127,3 +127,21 @@ button.wide img{aspect-ratio:auto;max-height:65vh;object-fit:contain}.zoomframe{
  .pin{width:23px;height:23px;border-width:1.5px}
  .pin:after{content:"";position:absolute;inset:-6px}
 }
+
+/* Портреты и изображения в полный рост */
+.gallery .portrait.closeup img{aspect-ratio:16/9}
+.collection .gallery .closeup{grid-column:span 2}
+.portraits .gallery:has(.closeup){
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:980px
+}
+.portraits .gallery:has(.closeup) button.portrait{width:100%}
+.portraits .gallery .closeup{grid-column:1/-1}
+.portraits .gallery:has(.closeup) img,.portraits .gallery:has([data-pic="p65"]) img{aspect-ratio:auto}
+@media(min-width:760px){
+ .portraits .gallery:has(.closeup){grid-template-columns:1.16fr 1fr 1fr;grid-template-rows:auto auto;grid-auto-flow:column;row-gap:14px}
+ .portraits .gallery .closeup{grid-column:1}
+ .portraits .gallery:has(.closeup) .portrait:not(.closeup){grid-row:1/3}
+ /* Одинаковая высота пяти иллюстраций при сохранении пропорций. */
+ .portraits .gallery:has([data-pic="p65"]){display:grid;grid-template-columns:.914fr 1fr .667fr .667fr .558fr;max-width:1140px}
+ .portraits .gallery:has([data-pic="p65"]) button.portrait{width:100%}
+}

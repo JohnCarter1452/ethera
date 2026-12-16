@@ -53,7 +53,7 @@ function catalogue(k){
 }
 let sets,album=[];
 const landscape=k=>['p13','p14','p15','p17','p1','p25','p6','p40','p50','p60','p43','north'].includes(k);
-const photoClass=k=>k==='p25'?'market':landscape(k)?'pan':sets['Карты'].includes(k)?'sheet':sets['Символы'].includes(k)?'flag':'portrait';
+const photoClass=k=>k==='p67'||k==='p68'?'portrait closeup':k==='p25'?'market':landscape(k)?'pan':sets['Карты'].includes(k)?'sheet':sets['Символы'].includes(k)?'flag':'portrait';
 // Percentages are tied to the coastlines of each plate, in the order of lands.
 const regionPoints={
  p42:[[28,37],[77,47],[51,35],[47,11],[42,84],[40,63],[85,85],[18,77]],
@@ -243,7 +243,7 @@ document.addEventListener('keydown',e=>{
  if(!search.open&&e.key==='/'){e.preventDefault();openSearch()}
  if(e.key==='Escape')closeMenu()
 });
-fetch('./data/search.json?v=sandari3763').then(r=>r.json()).then(data=>{
+fetch('./data/search.json?v=peoples3820').then(r=>r.json()).then(data=>{
  ({names,refs,labels,gallery,art,terms,aliases,sets}=data);labels.main="О мире";keys=Object.keys(names);photos=Object.keys(gallery).filter(x=>!x.endsWith('.jpg'));
  window.addEventListener('hashchange',route);route()
 }).catch(()=>{page.innerHTML='<div class="wrap intro">Не удалось получить оглавление. <button onclick="location.reload()">Загрузить снова</button></div>'})
