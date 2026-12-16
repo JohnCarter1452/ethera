@@ -98,7 +98,7 @@ button.wide img{aspect-ratio:auto;max-height:65vh;object-fit:contain}.zoomframe{
 .capital-key h2{margin:.25em 0 .5em}
 .capital-key p{color:#40585c;line-height:1.6;margin:0 0 .8em}
 .capital-key .row{margin-bottom:0}
-#viewer .zoomframe.enlarged img:is([src$="/p53.jpg"],[src$="/p54.jpg"],[src$="/p55.jpg"]){width:max(180%,1536px)}
+#viewer .zoomframe.enlarged img:is([src*="/p42.jpg"],[src$="/p53.jpg"],[src$="/p54.jpg"],[src$="/p55.jpg"]){width:max(180%,1536px)}
 @media(max-width:540px){
  .prose .everon-pair{gap:12px}
  .prose [data-plates] b{font-size:16px}
@@ -110,3 +110,20 @@ button.wide img{aspect-ratio:auto;max-height:65vh;object-fit:contain}.zoomframe{
 .prose .field-plate button:hover img{transform:none}
 .prose .field-plate b{font:14px/1.5 system-ui;color:#476669}
 .prose .field-plate button:hover b{color:var(--teal)}
+
+
+/* Колыбель Сандари */
+.prose .sandari-pair,.prose .sandari-flags{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin:1.3em 0 1.6em}
+.prose .sandari-flags{grid-template-columns:3fr 1fr}
+.prose .sandari-pair img,.prose .sandari-flags img,.gallery [data-pic="p56"] img,.gallery [data-pic="p57"] img{aspect-ratio:auto}
+.gallery .flag:is([data-pic="p61"],[data-pic="p62"]) figure{background:#121113}
+.gallery .flag:is([data-pic="p61"],[data-pic="p62"]) img{object-position:center}
+.gallery .flag:is([data-pic="p61"],[data-pic="p62"]):hover img{transform:none}
+.pin:focus-visible,.legend a:focus-visible b{color:#10272d;background:#eed09b}
+@media(max-width:540px){
+ .prose .sandari-flags{grid-template-columns:1fr;gap:24px}
+ .prose .sandari-flags [data-pic="p62"]{width:min(60%,205px);justify-self:center}
+ .prose .sandari-flags b{text-align:center}
+ .pin{width:23px;height:23px;border-width:1.5px}
+ .pin:after{content:"";position:absolute;inset:-6px}
+}

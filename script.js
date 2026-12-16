@@ -1,9 +1,10 @@
 const $=s=>document.querySelector(s), page=$('#page'), search=$('#search'), viewer=$('#viewer'), input=$('#query');
 const world=['lore','geography','factions','kingdoms','cities','peoples','religions','nature','bestiary','ether_rules','artifacts'];
 const game=['ancestry','classes','backgrounds','equipment','rules','gm_tools'];
-const lands=['Альянс Эверон','Сордийский Доминион','Симбиоз Сильва','Пики Эйры','Дюны Игниса','Оазис Мара','Морской Синдикат'].map(x=>'factions/'+x);
+const lands=['Альянс Эверон','Сордийский Доминион','Симбиоз Сильва','Пики Эйры','Дюны Игниса','Оазис Мара','Морской Синдикат','Колыбель Сандари'].map(x=>'factions/'+x);
 const slides=[
- ['p13','Хроники Этеры','Два материка, семь государств и следы катастрофы, с которой началось новое летосчисление.','main/home','Открыть энциклопедию','Элизиум-Прайм','factions/elysium-prime'],
+ ['p13','Хроники Этеры','Два материка, восемь государств и следы Великого Падения.','main/home','Открыть энциклопедию','Элизиум-Прайм','factions/elysium-prime'],
+ ['p60','Колыбель Сандари','Здесь первые переселенцы нашли убежище в пещерах. Теперь над ущельями поднимаются целые города.','factions/Колыбель Сандари','Узнать о Сандари','Горы Сандари','geography/География Колыбели Сандари'],
  ['p17','Горы Реверона','В северном королевстве Эверона города высечены в склонах, а улицы проходят над заснеженными ущельями.','kingdoms/Реверон','Исследовать север','Реверон','kingdoms/Реверон'],
  ['p15','Берега Авендора','Из портов южного королевства выходят суда, которые узнают по крою синих парусов.','kingdoms/Авендор','Исследовать Авендор','Южные порты','kingdoms/Авендор'],
  ['p1','Под пологом Сильвы','В нижнем ярусе леса тихо даже тогда, когда в кронах бушует ветер.','factions/Симбиоз Сильва','Читать о Сильве','Висячие угодья','geography/География Симбиоза Сильвы'],
@@ -16,7 +17,7 @@ const url=k=>'#'+encodeURI(k), cat=k=>k.split('/')[0], of=c=>keys.filter(k=>cat(
 const link=(k,label)=>'<a href="'+url(k)+'">'+esc(label||names[k])+'</a>';
 const cropImages=new Set(["1000063589.jpg","1000063590.jpg","1000063591.jpg","1000063621.jpg","1000063622.jpg","1000063623.jpg","1000063624.jpg","1000063625.jpg"]);
 const tarisImages=new Set(["1000063637.jpg","1000063636.jpg","1000063635.jpg","1000063638.jpg"]);
-const img=k=>k==='ethera-digits.jpg'||k==='ethera-clocks.jpg'?'./images/time/'+k:tarisImages.has(k)?'./images/taris/'+k:cropImages.has(k)?'./images/crops/'+k:k.endsWith('.jpg')?'./images/targons/'+k:/^p[0-9]+$/.test(k)?'./images/atlas/'+k+'.jpg':'./images/'+encodeURIComponent(k)+'.png';
+const img=k=>k==='p42'?'./images/atlas/p42.jpg?v=sandari3763':k==='ethera-digits.jpg'||k==='ethera-clocks.jpg'?'./images/time/'+k:tarisImages.has(k)?'./images/taris/'+k:cropImages.has(k)?'./images/crops/'+k:k.endsWith('.jpg')?'./images/targons/'+k:/^p[0-9]+$/.test(k)?'./images/atlas/'+k+'.jpg':'./images/'+encodeURIComponent(k)+'.png';
 const pic=(k,cls='')=>'<button class="'+cls+'" data-pic="'+esc(k)+'"><img loading="lazy" src="'+img(k)+'" alt="'+esc(gallery[k])+'"></button>';
 const plate=k=>'<button data-pic="'+esc(k)+'" class="'+photoClass(k)+'"><figure><img loading="lazy" src="'+img(k)+'" alt="'+esc(gallery[k])+'"></figure><b>'+esc(gallery[k])+'</b></button>';
 const plates=a=>'<div class="gallery">'+a.map(plate).join('')+'</div>';
@@ -25,7 +26,7 @@ const lead=(label,title,desc='')=>'<div class="intro"><div class="eyebrow">'+lab
 const groups=a=>'<div class="links">'+a.map(c=>'<a href="#'+c+'/index">'+labels[c]+'<span>'+of(c).length+'　↗</span></a>').join('')+'</div>';
 const tile=(k,photo,d)=>'<a class="tile" href="'+url(k)+'"><div><img loading="lazy" alt="'+esc(gallery[photo])+'" src="'+img(photo)+'"></div><small>'+labels[cat(k)]+'</small><h3>'+esc(names[k])+'</h3><p>'+d+'</p></a>';
 const grid=(...a)=>'<div class="grid">'+a.join('')+'</div>';
-function hero(){let [file,h,d,k,b,l,t]=slides[slide];return '<img fetchpriority="high" src="'+img(file)+'" alt="'+gallery[file]+'"><div class="wrap"><div class="eyebrow">Иллюстрированная энциклопедия</div><h1>'+h+'</h1><p>'+d+'</p><a class="cta" href="'+url(k)+'">'+b+' <span>→</span></a><div class="controls"><button aria-label="Предыдущая панорама" data-step="-1">←</button><span>0'+(slide+1)+' / 05</span><button aria-label="Следующая панорама" data-step="1">→</button>'+link(t,l+' ↗')+'</div></div>'}
+function hero(){let [file,h,d,k,b,l,t]=slides[slide];return '<img fetchpriority="high" src="'+img(file)+'" alt="'+gallery[file]+'"><div class="wrap"><div class="eyebrow">Иллюстрированная энциклопедия</div><h1>'+h+'</h1><p>'+d+'</p><a class="cta" href="'+url(k)+'">'+b+' <span>→</span></a><div class="controls"><button aria-label="Предыдущая панорама" data-step="-1">←</button><span>'+String(slide+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')+'</span><button aria-label="Следующая панорама" data-step="1">→</button>'+link(t,l+' ↗')+'</div></div>'}
 function home(){
  return '<section class="hero" id="hero">'+hero()+'</section>'+
  section('Земли Этеры',grid(tile('kingdoms/Авендор','p15','Террасы портовых городов, острова и торговые пути юга.'),tile(lands[2],'p1','Висячие поселения и обычаи лесных общин.'),tile('factions/Дарк Мур','p50','Две башни и шесть районов столицы Доминиона.')),link('atlas','Весь атлас →'))+
@@ -51,9 +52,13 @@ function catalogue(k){
  return lead(link(back,g?'НРИ':c==='archive'?'Главная':'Энциклопедия'),labels[c],c==='archive'?'Ранние статьи. Названия, устройство мира и возможности техники местами отличаются от современной редакции. Народы, классы и предыстории доступны в разделе НРИ.':g&&!['gm_tools','rules'].includes(c)?'Первая редакция НРИ':'')+chips(k,(g?game:world).map(c=>[c+'/index',labels[c]]))+list(of(c))
 }
 let sets,album=[];
-const landscape=k=>['p13','p14','p15','p17','p1','p25','p6','p40','p50','p43','north'].includes(k);
+const landscape=k=>['p13','p14','p15','p17','p1','p25','p6','p40','p50','p60','p43','north'].includes(k);
 const photoClass=k=>k==='p25'?'market':landscape(k)?'pan':sets['Карты'].includes(k)?'sheet':sets['Символы'].includes(k)?'flag':'portrait';
-const regionPoints=[[26,34],[83,48],[51,42],[47,12],[40,80],[40,69],[84,87]];
+// Percentages are tied to the coastlines of each plate, in the order of lands.
+const regionPoints={
+ p42:[[28,37],[77,47],[51,35],[47,11],[42,84],[40,63],[85,85],[18,77]],
+ p44:[[26,34],[79,48],[51,39],[47,12],[40,80],[40,67],[84,83],[18,71]]
+};
 const atlasSheets=[
  ['atlas','Границы и пути','p42'],
  ['atlas/relief','Рельеф','p44'],
@@ -62,14 +67,14 @@ const atlasSheets=[
 ];
 function mapView(k){
  const [,,mode]=atlasSheets.find(([route])=>route===k)||atlasSheets[0];
- const showRegions=mode==='p42'||mode==='p44';
- const pins=!showRegions?'':regionPoints.map(([x,y],i)=>'<a class="pin" aria-label="'+esc(names[lands[i]])+'" title="'+esc(names[lands[i]])+'" style="left:'+x+'%;top:'+y+'%" href="'+url(lands[i])+'">'+(i+1)+'</a>').join('');
+ const showRegions=Object.hasOwn(regionPoints,mode);
+ const pins=!showRegions?'':regionPoints[mode].map(([x,y],i)=>'<a class="pin" aria-label="'+esc(names[lands[i]])+'" title="'+esc(names[lands[i]])+'" style="left:'+x+'%;top:'+y+'%" href="'+url(lands[i])+'">'+(i+1)+'</a>').join('');
  const key=mode==='p53'?
   '<div class="capital-key"><small>Столица Альянса Эверон</small><h2>Элизиум-Прайм</h2>'+
   '<p>Кольцевые магистрали окружают здание Сената. От него на север к административному кварталу и на юг к городским воротам ведут радиальные дороги.</p>'+
   '<p>На разрезе слева внизу видны шесть основных уровней города и три подземных.</p>'+
   '<div class="row">'+link('factions/elysium-prime','О городе')+link('cities/Районы Элизиума','Районы')+link('cities/Сенат','Сенат')+'</div></div>':
-  mode==='p43'?'<div><h2>Два полушария</h2><p>Слева видны зелёные долины и центральное море с Великим Водоворотом. Справа лежат выжженные земли и кольца ударных впадин.</p><div class="row">'+link('lore/Великое Падение')+link('lore/Экспедиции')+'</div></div>':'<div class="legend"><small>Семь государств</small>'+lands.map((t,i)=>'<a href="'+url(t)+'"><b>'+(i+1)+'</b>'+esc(names[t])+'<span>↗</span></a>').join('')+'</div>';
+  mode==='p43'?'<div><h2>Два полушария</h2><p>Слева видны зелёные долины и центральное море с Великим Водоворотом. Справа лежат выжженные земли и кольца ударных впадин.</p><div class="row">'+link('lore/Великое Падение')+link('lore/Экспедиции')+'</div></div>':'<div class="legend"><small>Восемь государств</small>'+lands.map((t,i)=>'<a href="'+url(t)+'"><b>'+(i+1)+'</b>'+esc(names[t])+'<span>↗</span></a>').join('')+'</div>';
  return lead('География','Атлас Этеры')+chips(k,atlasSheets)+'<div class="mapgrid '+(showRegions?'':'planet')+'"><figure><div class="mapcanvas">'+pic(mode,'mapimage')+pins+'</div><figcaption>'+gallery[mode]+' · <button class="more" data-pic="'+mode+'">Увеличить карту ↗</button></figcaption></figure>'+key+'</div><div class="intro"><h2>Путевые очерки</h2></div>'+grid(tile('geography/Морские пути','p15','Гавани Авендора, берега Мары и острова Синдиката.'),tile('cities/Висячие угодья','p1','Дома и переходы среди крон Сильвы.'),tile('cities/Лабиринт Чешуи','p25','Многоярусный рынок столицы.'))+'<div class="intro"><h2>Регионы</h2></div>'+list(of('geography').concat(of('kingdoms'),['factions/Академия','lore/Экспедиции']))
 }
 const galleryPaths=['gallery/cities','gallery/maps','gallery/signs','gallery/ranks','gallery/people'];
@@ -109,6 +114,10 @@ function markup(md,k){
  return marked.parse(raw)
 }
 const companions={
+ 'factions/Колыбель Сандари':['peoples/Сандари','geography/География Колыбели Сандари','nature/Пиро-железо'],
+ 'geography/География Колыбели Сандари':['factions/Колыбель Сандари','geography/География Дюн Игниса','geography/География Оазиса Мара'],
+ 'peoples/Сандари':['factions/Колыбель Сандари','lore/Великое Падение','lore/Символы'],
+ 'nature/Пиро-железо':['factions/Колыбель Сандари','nature/Ресурсы','ether_rules/Эфир'],
  factions:['geography/Этера','lore/Империя','lore/Символы'],
  geography:['factions/Академия','lore/Великое Падение','nature/Флора'],
  bestiary:['factions/Пики Эйры','peoples/Эйрит','geography/География Пиков Эйры'],
@@ -159,22 +168,25 @@ function mountClock(box){
 }
 async function article(k,id){
  let c=cat(k),arch=c==='archive',rpg=game.includes(c),legacy='archive/'+k;
- const response=await fetch('./'+encodeURI(refs[k])+'?v=karvaks3451');if(!response.ok)throw Error(k);
+ const response=await fetch('./'+encodeURI(refs[k])+'?v=sandari3763');if(!response.ok)throw Error(k);
  let md=await response.text();if(id!==version)return;
  const people=c==="peoples"||c==="ancestry",pics=art[k]||[],wide=!people&&pics.length&&landscape(pics[0]),other=pics.slice(wide?1:0);
  let alt='';
  if(k==='factions/elysium-prime')alt+=link('atlas/elysium-prime','Карта столицы')+link('cities/Сенат')+link('cities/Лабиринт Чешуи');
  if(k==='factions/Альянс Эверон')alt+=link('lore/Символы','Символ и флаг')+link('atlas/elysium-prime','Карта столицы');
- if(k==='lore/Символы')alt+=link('factions/Альянс Эверон')+link('lore/Звания Альянса');
+ if(k==='lore/Символы')alt+=link('factions/Альянс Эверон')+link('lore/Звания Альянса')+link('factions/Колыбель Сандари');
+ if(k==='factions/Колыбель Сандари')alt+=link('atlas','На карте Этеры')+link('peoples/Сандари','Народ сандари')+link('nature/Пиро-железо');
+ if(k==='geography/География Колыбели Сандари')alt+=link('atlas','Границы и пути')+link('atlas/relief','Рельеф')+link('factions/Колыбель Сандари');
+ if(k==='peoples/Сандари'||k==='nature/Пиро-железо')alt+=link('factions/Колыбель Сандари')+link('geography/География Колыбели Сандари','География');
  if(k==='factions/Симбиоз Сильва')alt+=link('cities/Висячие угодья');
  if(k==='kingdoms/Авендор')alt+=link('geography/Морские пути');
- if(c==='peoples')alt+=link(k.replace('peoples/','ancestry/'),'НРИ · исходные характеристики');
+ if(c==='peoples'&&Object.hasOwn(refs,k.replace('peoples/','ancestry/')))alt+=link(k.replace('peoples/','ancestry/'),'НРИ · исходные характеристики');
  if(c==='ancestry')alt+=link(k.replace('ancestry/','peoples/'),'О народе');
  if(k==='religions/Культ Багрового_Рассвета')legacy='archive/factions/Культ Багрового Рассвета';
  if(['religions/Путь Равновесия','religions/Церковь Грядущего Рассвета'].includes(k))legacy='archive/factions/'+k.split('/')[1];
  if(names[legacy])alt+=link(legacy,'Первая редакция');
  if(arch&&names[aliases[k.slice(8)]||k.slice(8)])alt+=link(aliases[k.slice(8)]||k.slice(8),'Новая редакция');
- const related=(k==='lore/Время'?['lore/Летосчисление','lore/Небо','lore/Империя']:k==='bestiary/Тарис'?['nature/Фауна','bestiary/Таргон','nature/Культуры']:k==='nature/Культуры'?['nature/Флора','nature/Ресурсы','bestiary/Таргон']:k==='bestiary/Таргон'?['nature/Фауна','kingdoms/Авендор','kingdoms/Реверон']:companions[c]||of(c)).filter(x=>x!==k).slice(0,3);
+ const related=(k==='lore/Время'?['lore/Летосчисление','lore/Небо','lore/Империя']:k==='bestiary/Тарис'?['nature/Фауна','bestiary/Таргон','nature/Культуры']:k==='nature/Культуры'?['nature/Флора','nature/Ресурсы','bestiary/Таргон']:k==='bestiary/Таргон'?['nature/Фауна','kingdoms/Авендор','kingdoms/Реверон']:companions[k]||companions[c]||of(c)).filter(x=>x!==k).slice(0,3);
  const path=(c==='main'?link('world','Энциклопедия'):link(c+'/index',labels[c]));
  const note=arch?'Архивная статья. Здесь сохранены прежние версии событий и названий.':rpg&&!['gm_tools','rules'].includes(c)?'НРИ · Первая редакция. Игровые правила сохранены в исходном виде.':'';
  page.innerHTML='<div class="wrap"><div class="intro"><div class="crumb">'+link('','Главная')+'<span> / </span>'+path+'</div><h1'+(k==='nature/Культуры'?' class="crop-title"':'')+'>'+esc(names[k])+'</h1>'+(alt?'<div class="row">'+alt+'</div>':'')+(note?'<p class="note">'+note+'</p>':'')+'</div>'+
@@ -231,7 +243,7 @@ document.addEventListener('keydown',e=>{
  if(!search.open&&e.key==='/'){e.preventDefault();openSearch()}
  if(e.key==='Escape')closeMenu()
 });
-fetch('./data/search.json?v=karvaks3451').then(r=>r.json()).then(data=>{
+fetch('./data/search.json?v=sandari3763').then(r=>r.json()).then(data=>{
  ({names,refs,labels,gallery,art,terms,aliases,sets}=data);labels.main="О мире";keys=Object.keys(names);photos=Object.keys(gallery).filter(x=>!x.endsWith('.jpg'));
  window.addEventListener('hashchange',route);route()
 }).catch(()=>{page.innerHTML='<div class="wrap intro">Не удалось получить оглавление. <button onclick="location.reload()">Загрузить снова</button></div>'})
