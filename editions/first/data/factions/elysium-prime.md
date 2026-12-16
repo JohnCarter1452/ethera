@@ -173,7 +173,7 @@
 ---
 
 ## 🖼 Галерея
-<img src="/ethera/images/элизиум-пайм.png" alt="Варвар"> 
+<img src="/ethera/images/atlas/p13.webp" alt="Элизиум-Прайм · панорама столицы"> 
 
 ---
 

@@ -17,7 +17,10 @@ const url=k=>'#'+encodeURI(k), cat=k=>k.split('/')[0], of=c=>keys.filter(k=>cat(
 const link=(k,label)=>'<a href="'+url(k)+'">'+esc(label||names[k])+'</a>';
 const cropImages=new Set(["1000063589.jpg","1000063590.jpg","1000063591.jpg","1000063621.jpg","1000063622.jpg","1000063623.jpg","1000063624.jpg","1000063625.jpg"]);
 const tarisImages=new Set(["1000063637.jpg","1000063636.jpg","1000063635.jpg","1000063638.jpg"]);
-const img=k=>k==='p42'?'./images/atlas/p42.jpg?v=sandari3763':k==='ethera-digits.jpg'||k==='ethera-clocks.jpg'?'./images/time/'+k:tarisImages.has(k)?'./images/taris/'+k:cropImages.has(k)?'./images/crops/'+k:k.endsWith('.jpg')?'./images/targons/'+k:/^p[0-9]+$/.test(k)?'./images/atlas/'+k+'.jpg':'./images/'+encodeURIComponent(k)+'.png';
+const img=k=>{
+ if(k==='p13'||k==='p14')return './images/atlas/'+k+'.webp';
+ return k==='p42'?'./images/atlas/p42.jpg?v=sandari3763':k==='ethera-digits.jpg'||k==='ethera-clocks.jpg'?'./images/time/'+k:tarisImages.has(k)?'./images/taris/'+k:cropImages.has(k)?'./images/crops/'+k:k.endsWith('.jpg')?'./images/targons/'+k:/^p[0-9]+$/.test(k)?'./images/atlas/'+k+'.jpg':'./images/'+encodeURIComponent(k)+'.png';
+};
 const pic=(k,cls='')=>'<button class="'+cls+'" data-pic="'+esc(k)+'"><img loading="lazy" src="'+img(k)+'" alt="'+esc(gallery[k])+'"></button>';
 const plate=k=>'<button data-pic="'+esc(k)+'" class="'+photoClass(k)+'"><figure><img loading="lazy" src="'+img(k)+'" alt="'+esc(gallery[k])+'"></figure><b>'+esc(gallery[k])+'</b></button>';
 const plates=a=>'<div class="gallery">'+a.map(plate).join('')+'</div>';
@@ -32,7 +35,7 @@ function home(){
  section('Земли Этеры',grid(tile('kingdoms/Авендор','p15','Террасы портовых городов, острова и торговые пути юга.'),tile(lands[2],'p1','Висячие поселения и обычаи лесных общин.'),tile('factions/Дарк Мур','p50','Две башни и шесть районов столицы Доминиона.')),link('atlas','Весь атлас →'))+
  section('На карте мира','<a class="atlasBanner" href="#atlas"><img loading="lazy" src="'+img('p43')+'" alt="Этера · оба полушария"><div><small>Интерактивный атлас</small><h2>От Пиков Эйры до Дюн Игниса</h2><span>Открыть карты →</span></div></a>','',true)+
  section('Мир и его история',groups(world),link('world','Все статьи →'),false)+
- section('Столица крупным планом',grid(tile('cities/Сенат','p40','Шестьдесят лож, центральный зал и галереи.'),tile('cities/Лабиринт Чешуи','p25','Торговые ряды под верхними дорогами.'),tile('factions/Архитектура Элизиума','p14','Камень, свет и переплетение крыш.')),link('gallery','Все иллюстрации →'),true)+
+ section('Столица крупным планом',grid(tile('cities/Сенат','p14','Шестьдесят лож, центральный зал и галереи.'),tile('cities/Лабиринт Чешуи','p25','Торговые ряды под верхними дорогами.'),tile('factions/Архитектура Элизиума','p13','Камень, свет и переплетение крыш.')),link('gallery','Все иллюстрации →'),true)+
  section('С чего начать',grid(tile('lore/Летосчисление','p13','От исчезновения Предтеч до основания единой Империи.'),tile('bestiary/Карваксы','p54','Как различить четыре разновидности карвакса по окраске крыльев и форме гребня.'),tile('cities/Висячие угодья','p1','Как устроены дома, переходы и сады в кронах Сильвы.')))+
  section('Настольная ролевая игра',groups(game.slice(0,4)),link('rpg','К правилам НРИ →'),true)
 }
@@ -141,7 +144,7 @@ function tidy(box,k){
  const name=norm(p.split('/').pop());return keys.find(t=>norm(t.split('/').pop())===name||norm(names[t])===name)
  };
  box.querySelectorAll('a').forEach(a=>{let href=a.getAttribute('href')||'';if(href.startsWith('https://'))return;let t=resolve(href);if(t)a.href=url(t);else a.replaceWith(a.textContent)});
- box.querySelectorAll('img').forEach(i=>{let key=decode(i.getAttribute('src')||'').split('/').pop().replace(/\.png$/i,'');if(key==="Игнисиец"&&art[k]?.includes(key)){i.remove();return}if(Object.hasOwn(gallery,key)){i.src=img(key);i.dataset.pic=key;i.alt=gallery[key];i.loading='lazy'}else if(!['копье','лук','лук2'].includes(key))i.remove()});
+ box.querySelectorAll('img').forEach(i=>{let key=decode(i.getAttribute('src')||'').split('/').pop().replace(/\.(?:png|webp)$/i,'');if(key==="Игнисиец"&&art[k]?.includes(key)){i.remove();return}if(Object.hasOwn(gallery,key)){i.src=img(key);i.dataset.pic=key;i.alt=gallery[key];i.loading='lazy'}else if(!['копье','лук','лук2'].includes(key))i.remove()});
 }
 function mountClock(box){
  const demo=box.querySelector('.ring-demo');
@@ -173,7 +176,7 @@ function mountClock(box){
 }
 async function article(k,id){
  let c=cat(k),arch=c==='archive',rpg=game.includes(c),legacy='archive/'+k;
- const response=await fetch('./'+encodeURI(refs[k])+'?v=sandarit01');if(!response.ok)throw Error(k);
+ const response=await fetch('./'+encodeURI(refs[k])+(k==='archive/factions/elysium-prime'?'?v=elysium3853':'?v=sandarit01'));if(!response.ok)throw Error(k);
  let md=await response.text();if(id!==version)return;
  const people=c==="peoples"||c==="ancestry",pics=art[k]||[],wide=!people&&pics.length&&landscape(pics[0]),other=pics.slice(wide?1:0);
  let alt='';
@@ -250,7 +253,7 @@ document.addEventListener('keydown',e=>{
  if(!search.open&&e.key==='/'){e.preventDefault();openSearch()}
  if(e.key==='Escape')closeMenu()
 });
-fetch('./data/search.json?v=sandarit01').then(r=>r.json()).then(data=>{
+fetch('./data/search.json?v=elysium3853').then(r=>r.json()).then(data=>{
  ({names,refs,labels,gallery,art,terms,aliases,sets}=data);labels.main="О мире";keys=Object.keys(names);photos=Object.keys(gallery).filter(x=>!x.endsWith('.jpg'));
  window.addEventListener('hashchange',route);route()
 }).catch(()=>{page.innerHTML='<div class="wrap intro">Не удалось получить оглавление. <button onclick="location.reload()">Загрузить снова</button></div>'})

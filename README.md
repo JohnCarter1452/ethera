@@ -10,7 +10,7 @@
 - [НРИ](https://johncarter1452.github.io/ethera/#rpg)
 - [Первая редакция](https://johncarter1452.github.io/ethera/#archive/index)
 
-![Элизиум-Прайм](images/atlas/p13.jpg)
+![Элизиум-Прайм](images/atlas/p13.webp)
 
 ## Структура
 
