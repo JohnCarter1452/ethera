@@ -56,7 +56,7 @@ function catalogue(k){
  return lead(link(back,g?'НРИ':c==='archive'?'Главная':'Энциклопедия'),labels[c],c==='archive'?'Ранние статьи. Названия, устройство мира и возможности техники местами отличаются от современной редакции. Народы, классы и предыстории доступны в разделе НРИ.':g&&!['gm_tools','rules'].includes(c)?'Первая редакция НРИ':'')+chips(k,(g?game:world).map(c=>[c+'/index',labels[c]]))+list(of(c))
 }
 let sets,album=[];
-const landscape=k=>['p13','p14','p15','p17','p1','p25','p6','p40','p50','p60','p43','north'].includes(k);
+const landscape=k=>['p13','p14','p15','p17','p1','p25','p6','p40','p50','p60','p43','north','eyra-dawn'].includes(k);
 const photoClass=k=>k==='p67'||k==='p68'?'portrait closeup':k==='p25'?'market':landscape(k)?'pan':sets['Карты'].includes(k)?'sheet':sets['Символы'].includes(k)?'flag':'portrait';
 // Percentages are tied to the coastlines of each plate, in the order of lands.
 const regionPoints={
@@ -254,7 +254,7 @@ document.addEventListener('keydown',e=>{
  if(!search.open&&e.key==='/'){e.preventDefault();openSearch()}
  if(e.key==='Escape')closeMenu()
 });
-fetch('./data/search.json?v=elysium3853').then(r=>r.json()).then(data=>{
- ({names,refs,labels,gallery,art,terms,aliases,sets}=data);labels.main="О мире";keys=Object.keys(names);photos=Object.keys(gallery).filter(x=>!x.endsWith('.jpg'));
+fetch('./data/search.json?v=eyra686c86').then(r=>r.json()).then(data=>{
+ ({names,refs,labels,gallery,art,terms,aliases,sets}=data);labels.main="О мире";keys=Object.keys(names);photos=Object.keys(gallery).filter(x=>!x.endsWith('.jpg')&&x!=='eyra-dawn');
  window.addEventListener('hashchange',route);route()
 }).catch(()=>{page.innerHTML='<div class="wrap intro">Не удалось получить оглавление. <button onclick="location.reload()">Загрузить снова</button></div>'})
