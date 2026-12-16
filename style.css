@@ -128,6 +128,7 @@ button.wide img{aspect-ratio:auto;max-height:65vh;object-fit:contain}.zoomframe{
 .gallery .flag:is([data-pic="p51"],[data-pic="p52"]) img{object-position:center;padding:5%;mix-blend-mode:screen}
 .gallery .flag[data-pic="p52"] img{object-fit:cover}
 .gallery .pan:is([data-pic="p13"],[data-pic="p14"]) img{aspect-ratio:1938/811;object-fit:contain}
+.gallery .pan[data-pic="p40"] img{aspect-ratio:1672/941;object-fit:contain}
 .gallery button[data-pic="p53"] img{aspect-ratio:3/2;object-fit:contain}
 .gallery button[data-pic="p53"]:hover img{transform:none}
 .capital-key h2{margin:.25em 0 .5em}

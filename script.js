@@ -17,8 +17,9 @@ const url=k=>'#'+encodeURI(k), cat=k=>k.split('/')[0], of=c=>keys.filter(k=>cat(
 const link=(k,label)=>'<a href="'+url(k)+'">'+esc(label||names[k])+'</a>';
 const cropImages=new Set(["1000063589.jpg","1000063590.jpg","1000063591.jpg","1000063621.jpg","1000063622.jpg","1000063623.jpg","1000063624.jpg","1000063625.jpg"]);
 const tarisImages=new Set(["1000063637.jpg","1000063636.jpg","1000063635.jpg","1000063638.jpg"]);
+const webpAtlasImages=new Set(['p6','p13','p14','p40']);
 const img=k=>{
- if(k==='p13'||k==='p14')return './images/atlas/'+k+'.webp';
+ if(webpAtlasImages.has(k))return './images/atlas/'+k+'.webp';
  return k==='p42'?'./images/atlas/p42.jpg?v=sandari3763':k==='ethera-digits.jpg'||k==='ethera-clocks.jpg'?'./images/time/'+k:tarisImages.has(k)?'./images/taris/'+k:cropImages.has(k)?'./images/crops/'+k:k.endsWith('.jpg')?'./images/targons/'+k:/^p[0-9]+$/.test(k)?'./images/atlas/'+k+'.jpg':'./images/'+encodeURIComponent(k)+'.png';
 };
 const pic=(k,cls='')=>'<button class="'+cls+'" data-pic="'+esc(k)+'"><img loading="lazy" src="'+img(k)+'" alt="'+esc(gallery[k])+'"></button>';
