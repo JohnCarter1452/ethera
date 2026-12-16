@@ -4,15 +4,64 @@
 <title>Хроники Этеры · Иллюстрированная энциклопедия</title>
 <meta name="theme-color" content="#10262e">
 <meta name="description" content="Восемь государств, два материка, мир после Великого Падения. История, города, персонажи, иллюстрации и исходные правила НРИ.">
-<link rel="stylesheet" href="./style.css?v=peoples3820">
+<meta name="color-scheme" content="light dark">
+<script>
+// Выбираем тему до загрузки стилей, чтобы при открытии не мигал светлый фон.
+(() => {
+  const key = 'ethera.theme';
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  const root = document.documentElement;
+  let choice, toggle;
+  try { choice = localStorage.getItem(key); } catch {}
+
+  function applyTheme() {
+    const dark = choice === 'dark' || (choice !== 'light' && system.matches);
+    root.dataset.theme = dark ? 'dark' : 'light';
+    if (toggle) {
+      toggle.title = dark ? 'Включить светлую тему' : 'Включить тёмную тему';
+      toggle.setAttribute('aria-label', toggle.title);
+    }
+  }
+
+  applyTheme();
+  document.addEventListener('DOMContentLoaded', () => {
+    toggle = document.getElementById('theme-toggle');
+    applyTheme();
+    toggle.addEventListener('click', () => {
+      choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      try { localStorage.setItem(key, choice); } catch {}
+    });
+  });
+  system.addEventListener('change', applyTheme);
+  window.addEventListener('storage', event => {
+    if (event.key !== key && event.key !== null) return;
+    choice = event.newValue;
+    applyTheme();
+  });
+})();
+</script>
+<link rel="stylesheet" href="./style.css?v=themes01">
 <script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.12/marked.min.js"></script>
 <script defer src="./script.js?v=peoples3820"></script>
 </head><body>
 <header><div class="bar">
 <a class="brand" href="#" aria-label="Этера — главная"><img src="./images/brand/ethera-3667.jpg" width="43" height="43" alt="">ЭТЕРА</a>
 <nav id="nav"><a href="#world">Энциклопедия</a><a href="#atlas">Атлас</a><a href="#peoples/index">Народы</a><a href="#gallery">Галерея</a><a href="#rpg">НРИ</a></nav>
+<div class="bar-actions">
+<button id="theme-toggle" type="button" aria-label="Включить тёмную тему" title="Включить тёмную тему">
+  <svg class="moon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">
+    <path d="M20.9 14A9.1 9.1 0 0 1 10 3.1a9.1 9.1 0 1 0 10.9 10.9Z"/>
+    <path d="m17.5 2 1.1 3.4L22 6.5l-3.4 1.1-1.1 3.4-1.1-3.4L13 6.5l3.4-1.1Z" fill="currentColor" stroke="none"/>
+  </svg>
+  <svg class="sun" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="4.3"/>
+    <path d="M12 1.5V5m0 14v3.5M1.5 12H5m14 0h3.5M4.7 4.7l2.1 2.1m10.4 10.4 2.1 2.1M19.3 4.7l-2.1 2.1M6.8 17.2l-2.1 2.1"/>
+  </svg>
+</button>
 <button id="find" aria-label="Поиск"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="7"/><path d="M14 14L21 21"/></svg><span>Поиск</span><kbd>/</kbd></button>
-<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Меню">☰</button></div></header>
+<button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Меню">☰</button>
+</div></div></header>
 <main id="page"><p class="wrap">Открываем энциклопедию…</p></main>
 <footer><div class="wrap"><a href="#">Хроники Этеры</a><a href="#archive/index">Первая редакция</a><a href="https://github.com/JohnCarter1452/ethera">GitHub ↗</a><span>CC BY-SA 4.0</span><button id="top">Наверх ↑</button></div></footer>
 <dialog id="search"><form id="form"><input id="query" type="search" placeholder="Город, имя или тема" aria-label="Найти в энциклопедии" autocomplete="off"><button type="button" data-close aria-label="Закрыть поиск">×</button></form><select id="scope" aria-label="Раздел поиска"><option value="new">Мир и НРИ</option><option value="world">Только мир</option><option value="rpg">Только НРИ</option><option value="archive">Первая редакция</option></select><div id="hits" aria-live="polite"></div></dialog>
