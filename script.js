@@ -103,6 +103,10 @@ $('#zoom').onclick=toggleZoom;viewer.querySelector('img').onclick=toggleZoom;
 function results(){
  let q=norm(input.value),scope=$('#scope').value;
  let a=keys.filter(k=>{let c=cat(k);return (scope==='archive'?c==='archive':scope==='rpg'?game.includes(c):scope==='world'?world.includes(c)||c==='main':c!=='archive')&&(!q||norm(names[k]+' '+terms[k]).includes(q))});
+ if(q&&!a.length&&(scope==='new'||scope==='world')){
+  const oldKey=Object.keys(aliases).find(key=>norm(key.split('/').pop())===q&&world.includes(cat(aliases[key]))&&Object.hasOwn(names,aliases[key]));
+  if(oldKey)a.push(aliases[oldKey])
+ }
  if(q)a.sort((a,b)=>Number(norm(names[b]).includes(q))-Number(norm(names[a]).includes(q)));
  $('#hits').innerHTML='<p class="tag">Найдено · '+a.length+'</p>'+list(a,q);$('#hits').scrollTop=0
 }
@@ -114,10 +118,11 @@ function markup(md,k){
  return marked.parse(raw)
 }
 const companions={
- 'factions/Колыбель Сандари':['peoples/Сандари','geography/География Колыбели Сандари','nature/Пиро-железо'],
+ 'factions/Колыбель Сандари':['peoples/Сандари','geography/География Колыбели Сандари','nature/Сандарил'],
  'geography/География Колыбели Сандари':['factions/Колыбель Сандари','geography/География Дюн Игниса','geography/География Оазиса Мара'],
  'peoples/Сандари':['factions/Колыбель Сандари','lore/Великое Падение','lore/Символы'],
- 'nature/Пиро-железо':['factions/Колыбель Сандари','nature/Ресурсы','ether_rules/Эфир'],
+ 'religions/Путь Неугасимого Света':['factions/Колыбель Сандари','peoples/Сандари','lore/Великое Падение'],
+ 'nature/Сандарил':['factions/Колыбель Сандари','nature/Ресурсы','ether_rules/Эфир'],
  factions:['geography/Этера','lore/Империя','lore/Символы'],
  geography:['factions/Академия','lore/Великое Падение','nature/Флора'],
  bestiary:['factions/Пики Эйры','peoples/Эйрит','geography/География Пиков Эйры'],
@@ -168,16 +173,18 @@ function mountClock(box){
 }
 async function article(k,id){
  let c=cat(k),arch=c==='archive',rpg=game.includes(c),legacy='archive/'+k;
- const response=await fetch('./'+encodeURI(refs[k])+'?v=sandari3763');if(!response.ok)throw Error(k);
+ const response=await fetch('./'+encodeURI(refs[k])+'?v=sandaril01');if(!response.ok)throw Error(k);
  let md=await response.text();if(id!==version)return;
  const people=c==="peoples"||c==="ancestry",pics=art[k]||[],wide=!people&&pics.length&&landscape(pics[0]),other=pics.slice(wide?1:0);
  let alt='';
  if(k==='factions/elysium-prime')alt+=link('atlas/elysium-prime','Карта столицы')+link('cities/Сенат')+link('cities/Лабиринт Чешуи');
  if(k==='factions/Альянс Эверон')alt+=link('lore/Символы','Символ и флаг')+link('atlas/elysium-prime','Карта столицы');
  if(k==='lore/Символы')alt+=link('factions/Альянс Эверон')+link('lore/Звания Альянса')+link('factions/Колыбель Сандари');
- if(k==='factions/Колыбель Сандари')alt+=link('atlas','На карте Этеры')+link('peoples/Сандари','Народ сандари')+link('nature/Пиро-железо');
+ if(k==='factions/Колыбель Сандари')alt+=link('atlas','На карте Этеры')+link('peoples/Сандари','Народ сандари')+link('nature/Сандарил')+link('religions/Путь Неугасимого Света');
  if(k==='geography/География Колыбели Сандари')alt+=link('atlas','Границы и пути')+link('atlas/relief','Рельеф')+link('factions/Колыбель Сандари');
- if(k==='peoples/Сандари'||k==='nature/Пиро-железо')alt+=link('factions/Колыбель Сандари')+link('geography/География Колыбели Сандари','География');
+ if(k==='peoples/Сандари'||k==='nature/Сандарил')alt+=link('factions/Колыбель Сандари')+link('geography/География Колыбели Сандари','География');
+ if(k==='peoples/Сандари')alt+=link('religions/Путь Неугасимого Света');
+ if(k==='religions/Путь Неугасимого Света')alt+=link('factions/Колыбель Сандари')+link('peoples/Сандари','Народ сандари');
  if(k==='factions/Симбиоз Сильва')alt+=link('cities/Висячие угодья');
  if(k==='kingdoms/Авендор')alt+=link('geography/Морские пути');
  if(c==='peoples'&&Object.hasOwn(refs,k.replace('peoples/','ancestry/')))alt+=link(k.replace('peoples/','ancestry/'),'НРИ · исходные характеристики');
@@ -243,7 +250,7 @@ document.addEventListener('keydown',e=>{
  if(!search.open&&e.key==='/'){e.preventDefault();openSearch()}
  if(e.key==='Escape')closeMenu()
 });
-fetch('./data/search.json?v=peoples3820').then(r=>r.json()).then(data=>{
+fetch('./data/search.json?v=sandaril01').then(r=>r.json()).then(data=>{
  ({names,refs,labels,gallery,art,terms,aliases,sets}=data);labels.main="О мире";keys=Object.keys(names);photos=Object.keys(gallery).filter(x=>!x.endsWith('.jpg'));
  window.addEventListener('hashchange',route);route()
 }).catch(()=>{page.innerHTML='<div class="wrap intro">Не удалось получить оглавление. <button onclick="location.reload()">Загрузить снова</button></div>'})
