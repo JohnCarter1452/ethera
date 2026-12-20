@@ -27,7 +27,7 @@ const plate=k=>'<button data-pic="'+esc(k)+'" class="'+photoClass(k)+'"><figure>
 const plates=a=>'<div class="gallery">'+a.map(plate).join('')+'</div>';
 const section=(title,body,more='',dark=false)=>'<section class="'+(dark?'band':'')+'"><div class="wrap block"><div class="line"><h2>'+title+'</h2>'+more+'</div>'+body+'</div></section>';
 const lead=(label,title,desc='')=>'<div class="intro"><div class="eyebrow">'+label+'</div><h1>'+esc(title)+'</h1><p class="lede">'+esc(desc)+'</p></div>';
-const groups=a=>'<div class="links">'+a.map(c=>'<a href="#'+c+'/index">'+labels[c]+'<span>'+of(c).length+'　↗</span></a>').join('')+'</div>';
+const groups=(a,extra='')=>'<div class="links">'+a.map(c=>'<a href="#'+c+'/index">'+labels[c]+'<span>'+of(c).length+'　↗</span></a>').join('')+extra+'</div>';
 const tile=(k,photo,d)=>'<a class="tile" href="'+url(k)+'"><div><img loading="lazy" alt="'+esc(gallery[photo])+'" src="'+img(photo)+'"></div><small>'+labels[cat(k)]+'</small><h3>'+esc(names[k])+'</h3><p>'+d+'</p></a>';
 const grid=(...a)=>'<div class="grid">'+a.join('')+'</div>';
 function hero(){let [file,h,d,k,b,l,t]=slides[slide];return '<img fetchpriority="high" src="'+img(file)+'" alt="'+gallery[file]+'"><div class="wrap"><div class="eyebrow">Иллюстрированная энциклопедия</div><h1>'+h+'</h1><p>'+d+'</p><a class="cta" href="'+url(k)+'">'+b+' <span>→</span></a><div class="controls"><button aria-label="Предыдущая панорама" data-step="-1">←</button><span>'+String(slide+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0')+'</span><button aria-label="Следующая панорама" data-step="1">→</button>'+link(t,l+' ↗')+'</div></div>'}
@@ -38,7 +38,7 @@ function home(){
  section('Мир и его история',groups(world),link('world','Все статьи →'),false)+
  section('Столица крупным планом',grid(tile('cities/Сенат','p14','Шестьдесят лож, центральный зал и галереи.'),tile('cities/Лабиринт Чешуи','p25','Торговые ряды под верхними дорогами.'),tile('factions/Архитектура Элизиума','p13','Камень, свет и переплетение крыш.')),link('gallery','Все иллюстрации →'),true)+
  section('С чего начать',grid(tile('lore/Летосчисление','p13','От исчезновения Предтеч до основания единой Империи.'),tile('bestiary/Карваксы','p54','Как различить четыре разновидности карвакса по окраске крыльев и форме гребня.'),tile('cities/Висячие угодья','p1','Как устроены дома, переходы и сады в кронах Сильвы.')))+
- section('Настольная ролевая игра',groups(game.slice(0,4)),link('rpg','К правилам НРИ →'),true)
+ section('Настольная ролевая игра',groups(game.slice(0,4),'<a href="./character/">Лист персонажа<span>↗</span></a><a href="./character/#create">Создание персонажа<span>↗</span></a>'),link('rpg','К правилам НРИ →'),true)
 }
 function snippet(k,q=''){
  let t=terms[k].replace(/^\s+/,'');if(t.startsWith(names[k]))t=t.slice(names[k].length).trim();
@@ -46,10 +46,23 @@ function snippet(k,q=''){
 }
 function list(a,q=''){return '<div class="list">'+a.map(k=>'<a href="'+url(k)+'"><small>'+labels[cat(k)]+'</small><h3>'+esc(names[k])+'</h3><p>'+snippet(k,q)+'</p></a>').join('')+'</div>'}
 function chips(k,arr){return '<div class="row">'+arr.map(([p,label])=>'<a class="'+(p===k?'selected':'')+'" href="'+url(p)+'">'+esc(label)+'</a>').join('')+'</div>'}
+function characterFeature(){
+ return `<section class="sheet-feature" aria-labelledby="sheet-heading">
+  <div>
+   <h2 id="sheet-heading">Интерактивный лист персонажа</h2>
+   <p>Создай героя, следи за здоровьем и Эфиром, веди инвентарь и журнал приключений. Записи сохраняются в этом браузере.</p>
+   <div class="sheet-actions">
+    <a href="./character/" class="sheet-start">Открыть лист <span aria-hidden="true">→</span></a>
+    <a href="./character/#create">Создание персонажа</a>
+    <a href="./character/#reference">Справочник</a>
+   </div>
+  </div>
+ </section>`;
+}
 function catalogue(k){
  if(k==='world')return lead('Путеводитель','Энциклопедия мира','Выбери раздел или найди имя, город и событие в общем указателе.')+groups(world)+'<div class="block"><h2>Указатель статей</h2>'+list(keys.filter(x=>world.includes(cat(x))||x==='main/home').sort((a,b)=>names[a].localeCompare(names[b],'ru')))+'</div>';
  if(cat(k)==='atlas')return mapView(k);
- if(k==='rpg')return lead('Игровое собрание','Правила НРИ','Правила первой редакции. Здесь собраны классы, народы, предыстории и игровые таблицы.')+groups(game.slice(0,4))+'<div class="intro"><h2>Классы</h2></div>'+list(of('classes'))+'<div class="intro"><h2>Игровые материалы в статьях</h2></div>'+list(['archive/factions/Академия','archive/factions/Дюны Игниса','archive/factions/Культ Багрового Рассвета','archive/factions/Дарк Мур','archive/factions/Морской Синдикат','archive/factions/Оазис Мара','archive/factions/Пики Эйры','archive/religions/Культ Вечного Пламени','archive/religions/Культ Падающей Звезды','archive/religions/Путь Эфирного Света'])+'<div class="intro"><h2>Дополнения</h2></div>'+list(['rules/Персонаж','gm_tools/Истории']);
+ if(k==='rpg')return lead('Игровое собрание','Правила НРИ','Правила первой редакции. Здесь собраны классы, народы, предыстории и игровые таблицы.')+characterFeature()+groups(game.slice(0,4))+'<div class="intro"><h2>Классы</h2></div>'+list(of('classes'))+'<div class="intro"><h2>Игровые материалы в статьях</h2></div>'+list(['archive/factions/Академия','archive/factions/Дюны Игниса','archive/factions/Культ Багрового Рассвета','archive/factions/Дарк Мур','archive/factions/Морской Синдикат','archive/factions/Оазис Мара','archive/factions/Пики Эйры','archive/religions/Культ Вечного Пламени','archive/religions/Культ Падающей Звезды','archive/religions/Путь Эфирного Света'])+'<div class="intro"><h2>Дополнения</h2></div>'+list(['rules/Персонаж','gm_tools/Истории']);
  if(cat(k)==='gallery')return artwork(k);
  const c=cat(k),g=game.includes(c);if(!Object.hasOwn(labels,c))return '';
  const back=g?'rpg':c==='archive'?'':'world';
@@ -221,13 +234,13 @@ async function article(k,id){
  }
  if(k==="lore/Время")mountClock(box);
  const headings=[...box.querySelectorAll('h2')];
- $('aside').innerHTML=(headings.length?'<small>В статье</small>'+headings.map((h,i)=>'<button data-jump="'+i+'">'+esc(h.textContent)+'</button>').join('')+'<hr>':'')+path+(rpg?link('rpg','Все правила'):link('atlas','Атлас'))+alt;
+ $('aside').innerHTML=(headings.length?'<small>В статье</small>'+headings.map((h,i)=>'<button data-jump="'+i+'">'+esc(h.textContent)+'</button>').join('')+'<hr>':'')+path+(rpg?link('rpg','Все правила')+'<a href="./character/">Лист персонажа →</a>':link('atlas','Атлас'))+alt;
  document.title=names[k]+' · Хроники Этеры'
 }
 function closeMenu(){$('#nav').classList.remove('open');$('#menu').setAttribute('aria-expanded','false')}
 async function route(){
  const id=++version;closeMenu();search.close();viewer.close();let k=decode(location.hash.slice(1));if(Object.hasOwn(aliases,k))k=aliases[k];
- const zone=game.includes(cat(k))?'rpg':cat(k)==='gallery'?'gallery':cat(k)==='peoples'?'peoples/index':cat(k)==='atlas'?'atlas':k?'world':'';
+ const zone=(k==='rpg'||game.includes(cat(k)))?'rpg':cat(k)==='gallery'?'gallery':cat(k)==='peoples'?'peoples/index':cat(k)==='atlas'?'atlas':k?'world':'';
  document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+zone));
  document.title='Хроники Этеры · Энциклопедия мира';window.scrollTo(0,0);
  try{
